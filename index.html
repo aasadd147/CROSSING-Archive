@@ -40,6 +40,19 @@ summary:before{content:"▸";color:var(--gold);transition:transform .2s}details[
 .msg.sysm{background:none;border-left:2px solid var(--gold2);color:var(--muted);font-size:13px;font-style:italic}
 .muted{color:var(--muted);text-align:center;margin:30px 0}
 #more{display:block;margin:20px auto 0;background:linear-gradient(180deg,#26255a,#18183f);color:var(--gold);border:1px solid var(--gold2);padding:10px 34px;font:600 13px var(--sans);letter-spacing:.14em;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:box-shadow .2s}#more:hover{box-shadow:0 0 18px rgba(216,185,121,.35)}
+
+.room{border:1px solid var(--line);background:linear-gradient(180deg,rgba(14,14,38,.9),rgba(8,8,24,.92));box-shadow:0 10px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);position:relative}
+.room:before,.room:after{content:"";position:absolute;width:12px;height:12px;border:1px solid var(--gold2);opacity:.8;z-index:2}.room:before{left:-1px;top:-1px;border-right:0;border-bottom:0}.room:after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.rhead{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#171740,#10102c);font:600 15px var(--serif);color:var(--gold);letter-spacing:.06em}.rhead small{color:var(--muted);font:500 12px var(--sans);letter-spacing:0}
+.rbody{height:min(68vh,660px);min-height:380px;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:11px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rbody .day{margin:10px 0 2px}
+.cm{display:flex;gap:9px;max-width:94%;animation:up .3s both}
+.cav{width:40px;height:40px;flex:none;display:grid;place-items:center;font:700 17px var(--serif);color:hsl(var(--h) 85% 88%);background:linear-gradient(145deg,hsl(var(--h) 52% 34%),hsl(var(--h) 55% 18%));border:1px solid hsl(var(--h) 60% 58%);box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.cn{font-size:12px;font-weight:700;color:hsl(var(--h) 85% 76%);margin-bottom:3px;letter-spacing:.03em}.cn small{color:var(--muted);font-weight:400;margin-left:7px}
+.cm .bub{position:relative;background:#f1eefc;color:#1d1b3a;padding:8px 13px;font-size:14px;line-height:1.65;word-break:break-word;border-radius:2px 14px 14px 14px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.cm .bub .act{color:#6b5bd0;font-style:italic;margin-right:5px;font-size:13px}
+.csys{align-self:center;background:rgba(143,124,240,.1);border:1px solid var(--line);color:var(--muted);font-size:12.5px;padding:5px 14px;border-radius:14px;max-width:92%;text-align:center;line-height:1.5}
+#older{align-self:center;background:linear-gradient(180deg,#26255a,#18183f);color:var(--gold);border:1px solid var(--gold2);padding:7px 20px;font:600 12.5px var(--sans);letter-spacing:.08em;cursor:pointer}
 </style></head><body><main>
 <header><svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z" fill="#8f7cf0"/><path d="M13 1h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM1 13h2v2H1z" fill="#5aa8ff"/><path d="M7 7h2v2H7z" fill="#fff"/></svg>
 <h1>기록 보관소</h1><div class="orn">ARCHIVE</div></header>
@@ -50,17 +63,40 @@ const CNT={};let cur='chat',last=null,busy=false;
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KOUNT=q=>q.split(',').reduce((n,k)=>n+(CNT[k]||0),0);
 function tabs(){$('tabs').innerHTML=TABS.map(([k,l,q])=>`<button data-k="${q}" class="${q===cur?'on':''}">${l}<small>${KOUNT(q)||''}</small></button>`).join('');
-  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;last=null;$('list').innerHTML='';tabs();load();});}
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;last=null;CH=[];chDone=false;oldest=null;$('list').innerHTML='';tabs();load();});}
 function tr(f){return(f||[]).map(x=>x.t==='say'?`<p class="say"><b>${esc(x.sp)}</b><span>${esc(x.x)}</span></p>`:x.t==='narr'?`<p class="narr">${esc(x.x)}</p>`:x.t==='act'?`<p class="act">▶ ${esc(x.x)}</p>`:`<p class="sys">${esc(x.x)}</p>`).join('');}
 function day(t){return new Date(t).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'});}
 function recHTML(r){const body=r.full&&r.full.length?tr(r.full):[...(r.how||[]).map(x=>`<p class="sys">${esc(x)}</p>`),r.epi?`<p class="narr">${esc(r.epi)}</p>`:''].join('');
   return`<article class="card"><div class="top"><span class="ic">${esc(r.icon||'📜')}</span><h3>${esc(r.title)}</h3>${r.ok===true?'<span class="res ok">성공</span>':r.ok===false?'<span class="res ng">실패</span>':''}</div>
   <div class="meta"><span>${esc((r.names||[]).join(' · '))}${r.sub?' — '+esc(r.sub):''}</span><time>${new Date(r.t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></div>${body?`<details><summary>대화 보기</summary><div class="tr">${body}</div></details>`:''}</article>`;}
-async function load(){if(busy)return;busy=true;$('more').style.display='none';
+let CH=[],chDone=false,oldest=null;
+const hue=n=>{let h=0;for(const c of String(n||'?'))h=(h*31+c.charCodeAt(0))%360;return h;};
+const tm=t=>new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+function msgHTML(m){if(m.s)return`<div class="csys">${esc(m.x)}</div>`;let x=m.x||'',act='';const mm=x.match(/^\((.+?)\)\s*(.*)$/s);if(mm){act=mm[1];x=mm[2];}
+  return`<div class="cm" style="--h:${hue(m.n)}"><div class="cav">${esc([...(m.n||'?')][0]||'?')}</div><div><div class="cn">${esc(m.n)}<small>${tm(m.t)}</small></div><div class="bub">${act?`<span class="act">${esc(act)}</span>`:''}${esc(x)}</div></div></div>`;}
+function drawRoom(keep){let rb=$('rbody');if(!rb){$('list').innerHTML=`<div class="room"><div class="rhead">🌀 대기실 <small id="rcount"></small></div><div class="rbody" id="rbody"></div></div>`;rb=$('rbody');}
+  const prevH=rb.scrollHeight,prevT=rb.scrollTop,bottom=prevH-prevT-rb.clientHeight<80;let h='',d='';
+  if(!chDone&&CH.length)h+='<button id="older">이전 대화 더 보기</button>';
+  CH.forEach(m=>{const dd=day(m.t);if(dd!==d){d=dd;h+=`<div class="day"><span>${esc(dd)}</span></div>`;}h+=msgHTML(m);});
+  rb.innerHTML=h||'<p class="muted">아직 대화가 없어요.</p>';$('rcount').textContent=CNT.chat?CNT.chat+'줄':'';
+  if($('older'))$('older').onclick=()=>loadChat(true);
+  if(keep==='top')rb.scrollTop=rb.scrollHeight-prevH+prevT;else if(keep==='bottom'||bottom)rb.scrollTop=rb.scrollHeight;else rb.scrollTop=prevT;}
+async function loadChat(older){if(busy)return;busy=true;
+  try{const r=await fetch(`/api/archive?kind=chat${older&&oldest?'&before='+oldest:''}&n=40`,{cache:'no-store'});const j=await r.json();const it=(j.items||[]).slice().reverse();
+    if(older){CH=it.concat(CH);}else{CH=it;}
+    if(CH.length)oldest=CH[0].t;chDone=(j.items||[]).length<40;
+    drawRoom(older?'top':'bottom');
+  }catch(e){$('list').innerHTML='<p class="muted">불러오지 못했어요. 저장소(Upstash) 연결을 확인해 주세요.</p>';}
+  busy=false;}
+async function pollChat(){if(cur!=='chat'||busy||!$('rbody')||document.hidden)return;
+  try{const j=await (await fetch('/api/archive?kind=chat&n=40',{cache:'no-store'})).json();const key=m=>m.t+'|'+m.n+'|'+m.x,have=new Set(CH.map(key));const nw=(j.items||[]).slice().reverse().filter(m=>!have.has(key(m)));
+    if(nw.length&&CH.length&&nw[0].t>=CH[CH.length-1].t){CH=CH.concat(nw);drawRoom();}}catch(e){}}
+setInterval(pollChat,20000);
+async function load(){if(cur==='chat'){$('more').style.display='none';return loadChat(false);}
+  if(busy)return;busy=true;$('more').style.display='none';
   try{const r=await fetch(`/api/archive?kind=${cur}${last?'&before='+last:''}&n=20`,{cache:'no-store'});const j=await r.json();const it=j.items||[];
-    if(cur==='chat'){let d=$('list').dataset.d||'',h='';it.forEach(m=>{const dd=day(m.t);if(dd!==d){d=dd;h+=`<div class="day"><span>${esc(dd)}</span></div>`;}h+=m.s?`<div class="msg sysm">${esc(m.x)}</div>`:`<div class="msg"><b>${esc(m.n)}</b><span>${esc(m.x)}</span></div>`;});$('list').dataset.d=d;$('list').insertAdjacentHTML('beforeend',h);}
-    else $('list').insertAdjacentHTML('beforeend',it.map(recHTML).join(''));
-    if(it.length){last=it[it.length-1].t;$('more').style.display=it.length>=(cur==='chat'?20:20)?'block':'none';}
+    $('list').insertAdjacentHTML('beforeend',it.map(recHTML).join(''));
+    if(it.length){last=it[it.length-1].t;$('more').style.display=it.length>=20?'block':'none';}
     if(!$('list').children.length)$('list').innerHTML='<p class="muted">아직 기록이 없어요.</p>';
   }catch(e){if(!$('list').children.length)$('list').innerHTML='<p class="muted">불러오지 못했어요. 저장소(Upstash) 연결을 확인해 주세요.</p>';}
   busy=false;}
