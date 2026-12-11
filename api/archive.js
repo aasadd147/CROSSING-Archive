@@ -17,11 +17,13 @@ const s = (v, n) => String(v == null ? '' : v).slice(0, n);
 function cleanLines(a) {
   return (Array.isArray(a) ? a : []).slice(0, 220).map(x => ({ t: ['say', 'narr', 'act', 'sys'].includes(x && x.t) ? x.t : 'sys', sp: s(x && x.sp, 24), x: s(x && x.x, 600) }));
 }
+const HEX = /^#[0-9a-fA-F]{3,8}$/;
+function cleanCols(o) { const out = {}; if (o && typeof o === 'object') Object.keys(o).slice(0, 12).forEach(k => { if (HEX.test(String(o[k]))) out[s(k, 24)] = String(o[k]); }); return out; }
 function cleanRec(r) {
   if (!r || !KINDS.includes(r.kind)) return null;
   const t = Number(r.t); if (!t) return null;
   return { id: s(r.id, 40), t, kind: r.kind, icon: s(r.icon, 8), title: s(r.title, 140), sub: s(r.sub, 200), ok: r.ok === true ? true : r.ok === false ? false : null,
-    names: (Array.isArray(r.names) ? r.names : []).slice(0, 8).map(x => s(x, 24)), how: (Array.isArray(r.how) ? r.how : []).slice(0, 10).map(x => s(x, 200)), epi: s(r.epi, 1500), full: cleanLines(r.full) };
+    names: (Array.isArray(r.names) ? r.names : []).slice(0, 8).map(x => s(x, 24)), how: (Array.isArray(r.how) ? r.how : []).slice(0, 10).map(x => s(x, 200)), epi: s(r.epi, 1500), full: cleanLines(r.full), cols: cleanCols(r.cols) };
 }
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -62,7 +64,7 @@ module.exports = async (req, res) => {
     });
     (Array.isArray(b.chat) ? b.chat : []).slice(0, 120).forEach(m => {
       const t = Number(m && m.t); if (!t) return;
-      cmds.push(['ZADD', 'chat', String(t), JSON.stringify({ t, n: s(m.n, 24), x: s(m.x, 400), s: m.s ? 1 : 0 })]);
+      cmds.push(['ZADD', 'chat', String(t), JSON.stringify({ t, n: s(m.n, 24), x: s(m.x, 400), s: m.s ? 1 : 0, c: HEX.test(String(m.c || '')) ? String(m.c) : '' })]);
     });
     if (cmds.length) {
       await redis(cmds);
