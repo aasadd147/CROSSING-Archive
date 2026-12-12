@@ -8,7 +8,7 @@
 body{margin:0;color:var(--text);font:14.5px/1.75 var(--sans);min-height:100vh;
 background:radial-gradient(1000px 520px at 50% -140px,rgba(143,124,240,.28),transparent 70%),radial-gradient(700px 400px at 100% 100%,rgba(90,168,255,.10),transparent 70%),var(--bg);background-attachment:fixed}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 20px 30px,#fff6,transparent),radial-gradient(1px 1px at 120px 90px,#cdd6ff77,transparent),radial-gradient(1.5px 1.5px at 210px 40px,#fff5,transparent),radial-gradient(1px 1px at 300px 150px,#cdb8ff66,transparent);background-size:340px 200px}
-main{position:relative;max-width:760px;margin:0 auto;padding:30px 14px 80px}
+main{position:relative;max-width:760px;margin:0 auto;padding:22px 14px 80px}
 header{text-align:center;margin-bottom:22px}
 .mark{width:46px;height:46px;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 10px rgba(143,124,240,.7))}
 h1{margin:0;font:600 25px/1.2 var(--serif);letter-spacing:.18em;color:var(--gold);text-shadow:0 0 18px rgba(216,185,121,.35)}
@@ -53,16 +53,38 @@ summary:before{content:"▸";color:var(--gold);transition:transform .2s}details[
 .cm .bub .act{color:#6b5bd0;font-style:italic;margin-right:5px;font-size:13px}
 .csys{align-self:center;background:rgba(143,124,240,.1);border:1px solid var(--line);color:var(--muted);font-size:12.5px;padding:5px 14px;border-radius:14px;max-width:92%;text-align:center;line-height:1.5}
 #older{align-self:center;background:linear-gradient(180deg,#26255a,#18183f);color:var(--gold);border:1px solid var(--gold2);padding:7px 20px;font:600 12.5px var(--sans);letter-spacing:.08em;cursor:pointer}
-</style></head><body><main>
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.sbox{padding:10px 8px;text-align:center;background:rgba(25,25,56,.55);border:1px solid var(--line)}.sbox b{display:block;font:700 20px var(--serif);color:var(--gold)}.sbox span{font-size:11.5px;color:var(--muted)}
+.sh{margin:0 0 10px;font:600 16px var(--serif);color:var(--gold);letter-spacing:.06em}.sh small{color:var(--muted);font:400 12px var(--sans);margin-left:8px}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;overflow-x:auto;padding-bottom:4px}.cal i{display:block;width:100%;min-width:15px;aspect-ratio:1;background:rgba(143,124,240,.07);border:1px solid rgba(143,124,240,.12);cursor:pointer}
+.cal i.l1{background:rgba(143,124,240,.28)}.cal i.l2{background:rgba(143,124,240,.5)}.cal i.l3{background:rgba(143,124,240,.78)}.cal i.l4{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px rgba(216,185,121,.6)}.cal i.pad{visibility:hidden}.cal i.sel{outline:2px solid #fff}
+.legend{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:6px;font-size:11.5px;color:var(--muted)}.legend i{width:13px;height:13px;display:inline-block}
+.dtip{min-height:22px;margin-top:6px;font-size:13px;color:#cfcdf5}
+svg.ch{width:100%;height:auto;display:block}svg.ch text{font-family:var(--sans)}
+.nodeg{cursor:pointer}.rank div{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13.5px}.rank .bar{flex:1;height:8px;background:rgba(143,124,240,.12);position:relative}.rank .bar i{position:absolute;left:0;top:0;bottom:0}
+.sel2{width:100%;margin:0 0 8px;background:#10102a;color:var(--text);border:1px solid var(--line);padding:8px;font:inherit}
+.cg{display:grid;gap:14px}.pc{position:relative;padding:16px 14px 14px;background:linear-gradient(160deg,rgba(25,25,56,.8),rgba(12,12,32,.9));border:1px solid var(--line);border-top:3px solid var(--pc,#8f7cf0)}
+.pc .top{display:flex;gap:14px;align-items:center}.pc .av{width:76px;height:76px;flex:none;background:#0a0a1c;border:2px solid var(--pc);box-shadow:0 0 14px color-mix(in srgb,var(--pc) 45%,transparent);display:grid;place-items:center;font:700 34px var(--serif);color:var(--pc)}.pc .av img{width:100%;height:100%;image-rendering:pixelated}
+.pc h3{margin:0;font:700 21px var(--serif);color:#fff;letter-spacing:.04em}.pc .wd{font-size:12.5px;color:var(--muted);margin-top:3px}.pc .lv{display:inline-block;margin-top:6px;padding:1px 8px;font-size:12px;color:#0a0a1c;background:var(--pc);font-weight:700}
+.pc .one{margin:12px 0 4px;font:italic 15px/1.6 var(--serif);color:#e9e6ff;padding-left:10px;border-left:2px solid var(--pc)}
+.pc .st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;margin:12px 0}.pc .st div{font-size:12px;color:var(--muted)}.pc .st b{color:#fff;margin-left:4px}.pc .st i{display:block;height:4px;margin-top:3px;background:rgba(143,124,240,.14)}.pc .st i u{display:block;height:100%;background:var(--pc)}
+.pc .tg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pc .tg span{padding:3px 9px;font-size:12.5px;border:1px solid color-mix(in srgb,var(--pc) 60%,transparent);color:#e9e6ff;background:color-mix(in srgb,var(--pc) 12%,transparent)}
+.pc dl{margin:10px 0 0;display:grid;grid-template-columns:62px 1fr;gap:7px 10px;font-size:13.5px;line-height:1.55}.pc dt{color:var(--gold);font-size:12.5px;padding-top:1px}.pc dd{margin:0;color:#d4d2f5}
+.pc .qt{margin-top:12px;padding:9px 11px;font-size:13.5px;color:#cfcdf5;background:rgba(143,124,240,.08)}.pc .qt p{margin:2px 0}.pc .rl{margin-top:10px;font-size:12.5px;color:var(--muted)}.pc .rl b{color:#7be0a6;font-weight:600}.pc .rl em{color:#ff8f8f;font-style:normal}
+.cnav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}.cnav button{flex:none;width:46px;height:46px;padding:0;background:#0a0a1c;border:2px solid var(--pc);display:grid;place-items:center;color:var(--pc);font:700 18px var(--serif);cursor:pointer}.cnav img{width:100%;height:100%;image-rendering:pixelated}
+@media(max-width:480px){nav button{min-width:0;font-size:12px;padding:12px 0;letter-spacing:0}nav small{display:block;margin:2px 0 0;font-size:10.5px}}.pc dl{grid-template-columns:72px 1fr}
+.pc .more{display:none}.pc.open .more{display:block}.pc .tgl{display:block;width:100%;margin-top:10px;padding:8px;background:rgba(143,124,240,.1);border:1px solid var(--line);color:var(--gold);font:600 13px var(--sans);cursor:pointer}.pc .st{margin:10px 0 0}
+#wstate{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:24px;padding:0 10px;background:#07071a;border-bottom:1px solid var(--line);font-size:12px;line-height:1;color:var(--muted);white-space:nowrap}#wstate b{color:#fff;font-weight:600}#wstate .wb{flex:1;height:8px;align-self:center;background:rgba(143,124,240,.14);border:1px solid rgba(143,124,240,.25);position:relative;overflow:hidden}#wstate .wb i{position:absolute;left:0;top:0;bottom:0;background:#5be39a}
+#wstate.l1 i{background:#9be35b}#wstate.l2 i{background:#e3d25b}#wstate.l3 i{background:#e39a5b}#wstate.l4 i{background:#e3665b}#wstate.l5 i{background:#e33c5b;box-shadow:0 0 8px #e33c5b}#wstate:empty{display:none}
+</style></head><body><div id="wstate"></div><main>
 <header><svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z" fill="#8f7cf0"/><path d="M13 1h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM1 13h2v2H1z" fill="#5aa8ff"/><path d="M7 7h2v2H7z" fill="#fff"/></svg>
 <h1>기록 보관소</h1><div class="orn">ARCHIVE</div></header>
 <nav id="tabs"></nav><div id="list"></div><button id="more" style="display:none">더 보기</button>
 <script>
-const TABS=[['chat','💬 대기실','chat'],['story','📖 스토리','story'],['event','📌 이벤트','event,gate,battle,duel,episode']];
+const TABS=[['chat','💬 대기실','chat'],['chars','🧑 캐릭터','chars'],['event','📌 이벤트','event,gate,battle,duel,episode'],['story','📖 스토리','story'],['stats','📊 통계','stats']];
 const CNT={};let cur='chat',last=null,busy=false;
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KOUNT=q=>q.split(',').reduce((n,k)=>n+(CNT[k]||0),0);
-function tabs(){$('tabs').innerHTML=TABS.map(([k,l,q])=>`<button data-k="${q}" class="${q===cur?'on':''}">${l}<small>${KOUNT(q)||''}</small></button>`).join('');
+function tabs(){$('tabs').innerHTML=TABS.map(([k,l,q])=>`<button data-k="${q}" class="${q===cur?'on':''}">${l}</button>`).join('');
   $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;last=null;CH=[];chDone=false;oldest=null;$('list').innerHTML='';tabs();load();});}
 function tr(f,cols){cols=cols||{};return(f||[]).map(x=>x.t==='say'?`<p class="say"><b${cols[x.sp]?` style="color:${esc(cols[x.sp])}"`:''}>${esc(x.sp)}</b><span>${esc(x.x)}</span></p>`:x.t==='narr'?`<p class="narr">${esc(x.x)}</p>`:x.t==='act'?`<p class="act">▶ ${esc(x.x)}</p>`:`<p class="sys">${esc(x.x)}</p>`).join('');}
 function day(t){return new Date(t).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'});}
@@ -70,6 +92,91 @@ function recHTML(r){const body=r.full&&r.full.length?tr(r.full,r.cols):[...(r.ho
   return`<article class="card"><div class="top"><span class="ic">${esc(r.icon||'📜')}</span><h3>${esc(r.title)}</h3>${r.ok===true?'<span class="res ok">성공</span>':r.ok===false?'<span class="res ng">실패</span>':''}</div>
   <div class="meta"><span>${esc((r.names||[]).join(' · '))}${r.sub?' — '+esc(r.sub):''}</span><time>${new Date(r.t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></div>${body?`<details><summary>대화 보기</summary><div class="tr">${body}</div></details>`:''}</article>`;}
 let CH=[],chDone=false,oldest=null;
+
+function drawWState(g){const el=$('wstate');if(!g||g.ep==null){el.innerHTML='';return;}const l=g.e||0,cl=Math.min(5,Math.ceil(l*5/8));el.className='l'+cl;el.innerHTML=`🌀 <b>세계 상태</b><span class="wb"><i style="width:${g.ep}%"></i></span><span>${g.ep}%</span>`;}
+async function loadWState(){try{const j=await fetch('/api/archive?graph=1',{cache:'no-store'}).then(r=>r.json());drawWState(j.graph);}catch(e){}}
+loadWState();setInterval(()=>{if(document.visibilityState==='visible')loadWState();},60000);
+/* ---------- 🧑 캐릭터 소개 ---------- */
+async function loadChars(){busy=true;$('more').style.display='none';$('list').innerHTML='<p class="muted">불러오는 중…</p>';
+  try{const j=await fetch('/api/archive?graph=1',{cache:'no-store'}).then(r=>r.json());drawChars(j.graph);}
+  catch(e){$('list').innerHTML='<p class="muted">불러오지 못했어요.</p>';}busy=false;}
+function drawChars(g){const N=(g&&g.chars)||[];if(!N.length){$('list').innerHTML='<p class="muted" style="margin:24px 0;text-align:center">게임이 접속하면 캐릭터 소개가 채워져요.</p>';return;}
+  const AT=['힘','민첩','체력','지성','정신','매력'],mxA=Math.max(20,...N.flatMap(c=>(c.p&&c.p.at)||[0]));
+  const av=c=>c.p&&c.p.img?`<img src="${esc(c.p.img)}" alt="">`:esc([...c.n][0]);
+  let h=`<div class="cnav">${N.map((c,i)=>`<button data-go="${i}" style="--pc:${esc(c.c||'#8f7cf0')}" title="${esc(c.n)}">${av(c)}</button>`).join('')}</div><div class="cg">`;
+  N.forEach((c,i)=>{const p=c.p||{},col=c.c||'#8f7cf0',rel=(g.bonds||[]).filter(b=>b[0]===c.n||b[1]===c.n).map(b=>[b[0]===c.n?b[1]:b[0],b[2]]).sort((a,b)=>b[1]-a[1]);
+    const F=[['외모',p.look],['성격',p.per],['말투',p.sp],['가치관',p.val],['목표',p.goal],['두려움',p.fear],['버릇',p.q],['능력',p.ab]].filter(x=>x[1]);
+    const close=rel.filter(r=>r[1]>0).slice(0,3),far=rel.filter(r=>r[1]<0).slice(-2);
+    h+=`<article class="pc" id="pc${i}" style="--pc:${esc(col)}"><div class="top"><div class="av">${av(c)}</div><div><h3>${esc(c.n)}</h3><div class="wd">${esc(p.w||'')}</div>${p.lv?`<span class="lv">Lv ${p.lv}</span>`:''}</div></div>`+
+    ((p.one||p.i)?`<p class="one">${esc(p.one||p.i)}</p>`:'')+
+    ((p.at&&p.at.length===6)?`<div class="st">${p.at.map((v,k)=>`<div>${AT[k]}<b>${v}</b><i><u style="width:${Math.min(100,v/mxA*100)}%"></u></i></div>`).join('')}</div>`:'')+
+    `<div class="more">`+((p.sk&&p.sk.length)?`<div class="tg">${p.sk.map(x=>`<span>${esc(x[0])} <small>${esc(x[1])}+${x[2]}</small></span>`).join('')}</div>`:'')+
+    ((p.ua&&p.ua.length)?`<dl>${p.ua.map(x=>`<dt>✦ 능력</dt><dd><b>${esc(x[0])}</b> <small style="color:var(--muted)">${esc(x[1])}</small>${x[2]?'<br>'+esc(x[2]):''}</dd>`).join('')}</dl>`:'')+
+    (F.length?`<dl>${F.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'')+
+    ((p.lines&&p.lines.length)?`<div class="qt">${p.lines.map(l=>`<p>“${esc(l.replace(/^["“”]+|["“”]+$/g,''))}”</p>`).join('')}</div>`:'')+
+    ((close.length||far.length)?`<div class="rl">${close.length?'가까운 사이 — '+close.map(r=>`<b>${esc(r[0])}</b> ${r[1]}`).join(' · '):''}${close.length&&far.length?'<br>':''}${far.length?'서먹한 사이 — '+far.map(r=>`<em>${esc(r[0])}</em> ${r[1]}`).join(' · '):''}</div>`:'')+`</div><button class="tgl" data-t="${i}">자세히 보기 ▾</button></article>`;});
+  $('list').innerHTML=h+'</div>';
+  $('list').querySelectorAll('.tgl').forEach(b=>b.onclick=()=>{const a=b.closest('.pc'),o=a.classList.toggle('open');b.textContent=o?'접기 ▴':'자세히 보기 ▾';});
+  $('list').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=$('pc'+b.dataset.go);t&&t.classList.add('open');t&&(t.querySelector('.tgl').textContent='접기 ▴');t&&t.scrollIntoView({behavior:'smooth',block:'start'});});}
+/* ---------- 📊 통계: 활동 달력 · 관계도 · 호감도 변화 ---------- */
+const SVGNS='http://www.w3.org/2000/svg';
+function dShort(t){return new Date(t).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});}
+async function loadStats(){busy=true;$('more').style.display='none';$('list').innerHTML='<p class="muted">불러오는 중…</p>';
+  try{const tz=new Date().getTimezoneOffset();
+    const [a,b]=await Promise.all([fetch(`/api/archive?stats=1&days=84&tz=${tz}`,{cache:'no-store'}).then(r=>r.json()),fetch('/api/archive?graph=1',{cache:'no-store'}).then(r=>r.json())]);
+    if(a.error)throw new Error(a.error);drawStats(a.days||[],b.graph,b.snaps||[]);
+  }catch(e){$('list').innerHTML='<p class="muted">불러오지 못했어요. 저장소(Upstash) 연결을 확인해 주세요.</p>';}
+  busy=false;}
+function drawStats(days,g,snaps){
+  const tot=d=>d.chat+d.story+d.event,sum=days.reduce((a,d)=>a+tot(d),0),act=days.filter(d=>tot(d)>0).length,top=days.slice().sort((x,y)=>tot(y)-tot(x))[0];
+  let h=`<div class="sgrid"><div class="sbox"><b>${sum.toLocaleString()}</b><span>최근 12주 활동</span></div><div class="sbox"><b>${act}일</b><span>활동한 날</span></div><div class="sbox"><b>${top&&tot(top)?esc(new Date(top.t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})):'—'}</b><span>가장 활발한 날</span></div></div>`;
+  h+=`<article class="card"><h2 class="sh">🗓 활동 달력<small>최근 12주</small></h2><div class="cal" id="cal"></div><div class="dtip" id="dtip">칸을 눌러 보세요.</div><div class="legend">적음 <i style="background:rgba(143,124,240,.07)"></i><i style="background:rgba(143,124,240,.28)"></i><i style="background:rgba(143,124,240,.5)"></i><i style="background:rgba(143,124,240,.78)"></i><i style="background:var(--gold)"></i> 많음</div></article>`;
+  h+=`<article class="card"><h2 class="sh">📈 최근 2주<small>대화 · 스토리 · 이벤트</small></h2><svg class="ch" id="bars" viewBox="0 0 360 150"></svg><div class="legend" style="justify-content:center"><i style="background:#8f7cf0"></i>대화 <i style="background:#5aa8ff"></i>스토리 <i style="background:#d8b979"></i>이벤트</div></article>`;
+  h+=`<article class="card"><h2 class="sh">🕸 관계도<small>선이 굵을수록 가까운 사이</small></h2>${g&&g.chars&&g.chars.length>1?`<svg class="ch" id="web" viewBox="0 0 360 340"></svg><div class="dtip" id="wtip">캐릭터를 눌러 보세요.</div><div class="legend" style="justify-content:center"><i style="background:#7be0a6"></i>호감 <i style="background:#ff8f8f"></i>불화 <span style="margin-left:8px">⬡ 점선 = 페어</span></div>`:'<p class="muted" style="margin:14px">게임이 접속하면 관계도가 채워져요.</p>'}</article>`;
+  h+=`<article class="card"><h2 class="sh">💞 호감도 변화<small>페어를 골라 보세요</small></h2>${g&&g.bonds&&g.bonds.length?`<select class="sel2" id="psel"></select><svg class="ch" id="line" viewBox="0 0 360 190"></svg><div class="legend" style="justify-content:center"><i style="background:#7be0a6"></i>호감도 <i style="background:#ff8f8f"></i>세계 침식 단계</div>`:'<p class="muted" style="margin:14px">아직 호감도 기록이 없어요.</p>'}</article>`;
+  if(g&&g.bonds&&g.bonds.length)h+=`<article class="card"><h2 class="sh">🏆 가장 가까운 사이</h2><div class="rank" id="rank"></div></article>`;
+  $('list').innerHTML=h;
+  // 달력
+  const first=new Date(days[0].t),pad=first.getDay();let ch='';for(let i=0;i<pad;i++)ch+='<i class="pad"></i>';
+  const mx=Math.max(1,...days.map(tot));days.forEach((d,i)=>{const v=tot(d),r=v/mx,l=!v?0:r>.75?4:r>.5?3:r>.25?2:1;ch+=`<i class="${l?'l'+l:''}" data-i="${i}" title="${esc(dShort(d.t))} · ${v}"></i>`;});
+  $('cal').innerHTML=ch;$('cal').style.gridTemplateColumns=`repeat(${Math.ceil((days.length+pad)/7)},minmax(15px,1fr))`;
+  $('cal').querySelectorAll('i[data-i]').forEach(c=>c.onclick=()=>{const d=days[+c.dataset.i];$('cal').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');$('dtip').textContent=`${dShort(d.t)} — 대화 ${d.chat} · 스토리 ${d.story} · 이벤트 ${d.event}`;});
+  // 막대
+  const rec=days.slice(-14),bm=Math.max(5,...rec.map(tot));let b='';const bw=360/14;
+  b+=[0,.5,1].map(f=>`<line x1="0" x2="360" y1="${120-f*100}" y2="${120-f*100}" stroke="#2e2d63" stroke-width=".6" stroke-dasharray="${f?'2 3':'0'}"/>`).join('');
+  rec.forEach((d,i)=>{let y=120;[['chat','#8f7cf0'],['story','#5aa8ff'],['event','#d8b979']].forEach(([k,c])=>{const hh=d[k]/bm*100;if(hh>0){y-=hh;b+=`<rect x="${i*bw+5}" y="${y}" width="${bw-10}" height="${hh}" fill="${c}"/>`;}});
+    b+=`<text x="${i*bw+bw/2}" y="136" font-size="9.5" fill="#8f8fbd" text-anchor="middle">${new Date(d.t).getDate()}</text>`;});
+  $('bars').innerHTML=b;
+  if(!(g&&g.chars&&g.chars.length>1))return;
+  // 관계도
+  const N=g.chars,cx=180,cy=165,R=N.length>1?Math.min(125,60+N.length*9):0,pos={};
+  N.forEach((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/N.length;pos[c.n]={x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),c:c.c||`hsl(${hue(c.n)} 75% 66%)`};});
+  const isPair=(a,b)=>(g.pairs||[]).some(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
+  const E=(g.bonds||[]).filter(e=>pos[e[0]]&&pos[e[1]]&&e[2]!==0).sort((a,b)=>Math.abs(a[2])-Math.abs(b[2]));
+  let w='';E.forEach((e,i)=>{const A=pos[e[0]],B=pos[e[1]],v=e[2],col=v>0?'#7be0a6':'#ff8f8f',wd=.6+Math.abs(v)/100*5.2,pr=isPair(e[0],e[1]);
+    w+=`<line class="ed" data-a="${esc(e[0])}" data-b="${esc(e[1])}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${col}" stroke-width="${wd}" stroke-opacity="${.25+Math.abs(v)/100*.65}" ${pr?'stroke-dasharray="7 4"':''}/>`;
+    if(Math.abs(v)>=40)w+=`<text x="${(A.x+B.x)/2}" y="${(A.y+B.y)/2-3}" font-size="9.5" fill="${col}" text-anchor="middle" stroke="#0a0a1c" stroke-width="3" paint-order="stroke">${v}</text>`;});
+  N.forEach(c=>{const P=pos[c.n];w+=`<g class="nodeg" data-n="${esc(c.n)}"><circle cx="${P.x}" cy="${P.y}" r="20" fill="#10102a" stroke="${P.c}" stroke-width="2.5"/><circle cx="${P.x}" cy="${P.y}" r="16" fill="${P.c}" fill-opacity=".28"/><text x="${P.x}" y="${P.y+5}" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">${esc([...c.n][0])}</text><text x="${P.x}" y="${P.y+34}" font-size="10.5" fill="#cfcdf5" text-anchor="middle" stroke="#0a0a1c" stroke-width="3" paint-order="stroke">${esc(c.n.length>6?c.n.slice(0,6)+'…':c.n)}</text></g>`;});
+  $('web').innerHTML=w;
+  $('web').querySelectorAll('.nodeg').forEach(n=>n.onclick=()=>{const nm=n.dataset.n;
+    $('web').querySelectorAll('.ed').forEach(l=>{const on=l.dataset.a===nm||l.dataset.b===nm;l.style.opacity=on?1:.12;});
+    const rel=E.filter(e=>e[0]===nm||e[1]===nm).sort((a,b)=>b[2]-a[2]).map(e=>`${esc(e[0]===nm?e[1]:e[0])} ${e[2]}`);$('wtip').innerHTML=`<b style="color:${pos[nm].c}">${esc(nm)}</b> — ${rel.length?rel.join(' · '):'아직 관계가 없어요'}`;});
+  // 호감도 변화
+  const PB=(g.bonds||[]).slice().sort((a,b)=>Math.abs(b[2])-Math.abs(a[2]));const sel=$('psel');
+  sel.innerHTML=PB.map((e,i)=>`<option value="${i}">${isPair(e[0],e[1])?'💞 ':''}${esc(e[0])} ↔ ${esc(e[1])} (${e[2]})</option>`).join('');
+  const draw=()=>{const e=PB[+sel.value],pts=[];snaps.forEach(sn=>{const ia=(sn.n||[]).indexOf(e[0]),ib=(sn.n||[]).indexOf(e[1]);if(ia<0||ib<0)return;const f=(sn.b||[]).find(x=>(x[0]===ia&&x[1]===ib)||(x[0]===ib&&x[1]===ia));pts.push({t:sn.t,v:f?f[2]:0,e:sn.e||0});});
+    if(pts.length<2){$('line').innerHTML='<text x="180" y="95" font-size="13" fill="#8f8fbd" text-anchor="middle">기록이 더 쌓이면 그래프가 그려져요</text>';return;}
+    const t0=pts[0].t,t1=pts[pts.length-1].t,X=t=>34+(t-t0)/Math.max(1,t1-t0)*306,Y=v=>150-(v+100)/200*130,YE=v=>150-v/8*130;let s2='';
+    [-100,-50,0,50,100].forEach(v=>{s2+=`<line x1="34" x2="340" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?'#4a4a8a':'#2e2d63'}" stroke-width=".6" ${v?'stroke-dasharray="2 3"':''}/><text x="28" y="${Y(v)+3}" font-size="9" fill="#8f8fbd" text-anchor="end">${v}</text>`;});
+    s2+=`<polyline fill="none" stroke="#ff8f8f" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity=".85" points="${pts.map(p=>X(p.t)+','+YE(p.e)).join(' ')}"/>`;
+    s2+=`<polyline fill="none" stroke="#7be0a6" stroke-width="2.4" points="${pts.map(p=>X(p.t)+','+Y(p.v)).join(' ')}"/>`+pts.map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="2.4" fill="#7be0a6"/>`).join('');
+    const fd=t=>new Date(t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'});s2+=`<text x="34" y="172" font-size="9.5" fill="#8f8fbd">${fd(t0)}</text><text x="340" y="172" font-size="9.5" fill="#8f8fbd" text-anchor="end">${fd(t1)}</text>`;
+    $('line').innerHTML=s2;};
+  sel.onchange=draw;draw();
+  // 순위
+  $('rank').innerHTML=PB.filter(e=>e[2]>0).slice(0,5).map(e=>`<div><span style="width:120px;flex:none">${isPair(e[0],e[1])?'💞 ':''}${esc(e[0])} · ${esc(e[1])}</span><span class="bar"><i style="width:${e[2]}%;background:linear-gradient(90deg,#7be0a6,#5aa8ff)"></i></span><b>${e[2]}</b></div>`).join('')||'<p class="muted" style="margin:6px">아직 가까운 사이가 없어요.</p>';
+}
+
 const hue=n=>{let h=0;for(const c of String(n||'?'))h=(h*31+c.charCodeAt(0))%360;return h;};
 const tm=t=>new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
 function msgHTML(m){if(m.s)return`<div class="csys">${esc(m.x)}</div>`;let x=m.x||'',act='';const mm=x.match(/^\((.+?)\)\s*(.*)$/s);if(mm){act=mm[1];x=mm[2];}
@@ -92,7 +199,7 @@ async function pollChat(){if(cur!=='chat'||busy||!$('rbody')||document.hidden)re
   try{const j=await (await fetch('/api/archive?kind=chat&n=40',{cache:'no-store'})).json();const key=m=>m.t+'|'+m.n+'|'+m.x,have=new Set(CH.map(key));const nw=(j.items||[]).slice().reverse().filter(m=>!have.has(key(m)));
     if(nw.length&&CH.length&&nw[0].t>=CH[CH.length-1].t){CH=CH.concat(nw);drawRoom();}}catch(e){}}
 setInterval(pollChat,20000);
-async function load(){if(cur==='chat'){$('more').style.display='none';return loadChat(false);}
+async function load(){if(cur==='stats')return loadStats();if(cur==='chars')return loadChars();if(cur==='chat'){$('more').style.display='none';return loadChat(false);}
   if(busy)return;busy=true;$('more').style.display='none';
   try{const r=await fetch(`/api/archive?kind=${cur}${last?'&before='+last:''}&n=20`,{cache:'no-store'});const j=await r.json();const it=j.items||[];
     $('list').insertAdjacentHTML('beforeend',it.map(recHTML).join(''));
