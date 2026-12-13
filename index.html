@@ -332,6 +332,7 @@ details{margin-top:10px}details>summary{display:flex;justify-content:flex-end}
 
 .bkv .bkz.off{cursor:default;pointer-events:none}
 .im small,.vs .fo small,.dz .fo small,.bza small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.ab p{overflow:visible}.sl,.ab{min-height:34px;height:auto}
+.bkp .ks span,.bkp .ka,.bkp .kz{white-space:pre-line}.bkp .kn+.kn{margin-top:.55em}.tr .narr,.tr .say span,.tr .act,.tr .sys{white-space:pre-line}
 </style></head><body><div id="wstate">🌀 <b>세계 상태</b><span class="wb"><i style="width:0"></i></span><span>—</span></div><main>
 <header><svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z" fill="#8f7cf0"/><path d="M13 1h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM1 13h2v2H1z" fill="#5aa8ff"/><path d="M7 7h2v2H7z" fill="#fff"/></svg>
 <h1>기록 보관소</h1><div class="orn">ARCHIVE</div></header>
@@ -427,7 +428,7 @@ function storyHTML(r,isNew){BK[r.id]=r;const m=/「(.*)」/.exec(r.title||''),tt
   return`<article class="card bkc" data-bk="${esc(r.id)}"><i class="bks"></i><i class="bkr"></i><div class="bkt"><div class="bkg">${esc(gen||'STORY')}</div><h3>${esc(ttl)}${isNew?'<span class="nw">NEW</span>':''}</h3><div class="bkd">❦</div><div class="bkm">${esc((r.names||[]).join(' · '))}</div><div class="bkf"><time>${new Date(r.t).toLocaleDateString('ko-KR',{month:'long',day:'numeric'})}</time>${sc?`<span>${esc(sc)}장면</span>`:''}<b>펼쳐 읽기 ›</b></div></div></article>`;}
 function bkBody(r){const L=r.full&&r.full.length?r.full:[...(r.how||[]).map(x=>({t:'sys',x})),...(r.epi?[{t:'narr',x:r.epi}]:[])];let f=1;
   return L.map(x=>{if(x.t==='say'){const c=findCh(x.sp),col=(r.cols&&r.cols[x.sp])||(c&&c.c)||'#cfcdf5';return`<p class="ks" style="--c:${esc(col)}"><b>${esc(x.sp)}</b><span>${esc(x.x)}</span></p>`;}
-    if(x.t==='narr'){const k=f?' kdc':'';f=0;return`<p class="kn${k}">${esc(x.x)}</p>`;}
+    if(x.t==='narr')return String(x.x).split(/\n+/).filter(q=>q.trim()).map(q=>{const k=f?' kdc':'';f=0;return`<p class="kn${k}">${esc(q.trim())}</p>`;}).join('');
     if(x.t==='act')return`<p class="ka">${esc(x.x)}</p>`;return`<p class="kz">${esc(x.x)}</p>`;}).join('');}
 function openBook(id){const r=BK[id];if(!r)return;closeBook(1);const m=/「(.*)」/.exec(r.title||''),ttl=m?m[1]:r.title,gen=String(r.sub||'').split(' · ')[0].replace(/\d+\s*장면/,'').trim(),sc=(/(\d+)\s*장면/.exec(r.sub||'')||[])[1];
   const o=document.createElement('div');o.id='bk';o.className='bko';
