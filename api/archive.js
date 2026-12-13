@@ -29,10 +29,10 @@ function cleanGraph(g) {
   if (!g || typeof g !== 'object') return null;
   const T = (v, n) => s(v, n), A = (v, n, m) => (Array.isArray(v) ? v : []).slice(0, n).map(x => T(x, m));
   const prof = p => { p = p && typeof p === 'object' ? p : {}; return { w: T(p.w, 60), i: T(p.i, 300), one: T(p.one, 120), look: T(p.look, 200), per: T(p.per, 200), sp: T(p.sp, 200), val: T(p.val, 160), goal: T(p.goal, 160), fear: T(p.fear, 160), ab: T(p.ab, 200), q: T(p.q, 160), lines: A(p.lines, 2, 120), lv: Math.max(0, Math.min(99, Math.round(Number(p.lv) || 0))), at: (Array.isArray(p.at) ? p.at : []).slice(0, 6).map(x => Math.max(0, Math.min(40, Math.round(Number(x) || 0)))), sk: (Array.isArray(p.sk) ? p.sk : []).slice(0, 5).map(x => [T(x && x[0], 24), T(x && x[1], 6), Math.max(0, Math.min(9, Math.round(Number(x && x[2]) || 0)))]), ua: (Array.isArray(p.ua) ? p.ua : []).slice(0, 2).map(x => [T(x && x[0], 30), T(x && x[1], 6), T(x && x[2], 120)]), img: typeof p.img === 'string' && /^data:image\/png;base64,[A-Za-z0-9+\/=]{1,6000}$/.test(p.img) ? p.img : '' }; };
-  const chars = (Array.isArray(g.chars) ? g.chars : []).slice(0, 16).map(c => ({ n: s(c && c.n, 24), c: HEX.test(String(c && c.c)) ? String(c.c) : '', p: prof(c && c.p) })).filter(c => c.n);
+  const chars = (Array.isArray(g.chars) ? g.chars : []).map(c => ({ n: s(c && c.n, 24), c: HEX.test(String(c && c.c)) ? String(c.c) : '', p: prof(c && c.p) })).filter(c => c.n);
   const names = new Set(chars.map(c => c.n));
-  const bonds = (Array.isArray(g.bonds) ? g.bonds : []).slice(0, 130).map(b => [s(b && b[0], 24), s(b && b[1], 24), Math.max(-100, Math.min(100, Math.round(Number(b && b[2]) || 0)))]).filter(b => names.has(b[0]) && names.has(b[1]));
-  const pairs = (Array.isArray(g.pairs) ? g.pairs : []).slice(0, 40).map(p => [s(p && p[0], 24), s(p && p[1], 24)]).filter(p => names.has(p[0]) && names.has(p[1]));
+  const bonds = (Array.isArray(g.bonds) ? g.bonds : []).map(b => [s(b && b[0], 24), s(b && b[1], 24), Math.max(-100, Math.min(100, Math.round(Number(b && b[2]) || 0)))]).filter(b => names.has(b[0]) && names.has(b[1]));
+  const pairs = (Array.isArray(g.pairs) ? g.pairs : []).map(p => [s(p && p[0], 24), s(p && p[1], 24)]).filter(p => names.has(p[0]) && names.has(p[1]));
   return { chars, bonds, pairs, e: Math.max(0, Math.min(12, Math.round(Number(g.e) || 0))), ep: Math.max(0, Math.min(100, Math.round(Number(g.ep) || 0))) };
 }
 module.exports = async (req, res) => {
