@@ -168,14 +168,14 @@ function drawStats(days,g,snaps){
   $('bars').innerHTML=b;
   if(!(g&&g.chars&&g.chars.length>1))return;
   // 관계도
-  const N=g.chars,cx=180,cy=165,R=N.length>1?Math.min(125,60+N.length*9):0,pos={};
+  const N=g.chars,cx=180,cy=165,R=N.length>1?Math.min(125,60+N.length*9):0,pos={};const NR=Math.max(5,Math.min(20,2*Math.PI*R/N.length*.3)),NK=NR/20;
   N.forEach((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/N.length;pos[c.n]={x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),c:c.c||`hsl(${hue(c.n)} 75% 66%)`};});
   const isPair=(a,b)=>(g.pairs||[]).some(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
   const E=(g.bonds||[]).filter(e=>pos[e[0]]&&pos[e[1]]&&e[2]!==0).sort((a,b)=>Math.abs(a[2])-Math.abs(b[2]));
   let w='';E.forEach((e,i)=>{const A=pos[e[0]],B=pos[e[1]],v=e[2],col=v>0?'#7be0a6':'#ff8f8f',wd=.6+Math.abs(v)/100*5.2,pr=isPair(e[0],e[1]);
     w+=`<line class="ed" data-a="${esc(e[0])}" data-b="${esc(e[1])}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${col}" stroke-width="${wd}" stroke-opacity="${.25+Math.abs(v)/100*.65}" ${pr?'stroke-dasharray="7 4"':''}/>`;
     if(Math.abs(v)>=40)w+=`<text x="${(A.x+B.x)/2}" y="${(A.y+B.y)/2-3}" font-size="6.8" fill="${col}" text-anchor="middle" stroke="#0a0a1c" stroke-width="3" paint-order="stroke">${v}</text>`;});
-  N.forEach(c=>{const P=pos[c.n];w+=`<g class="nodeg" data-n="${esc(c.n)}"><circle cx="${P.x}" cy="${P.y}" r="20" fill="#10102a" stroke="${P.c}" stroke-width="2.5"/><circle cx="${P.x}" cy="${P.y}" r="16" fill="${P.c}" fill-opacity=".28"/><text x="${P.x}" y="${P.y+5}" font-size="10.8" font-weight="700" fill="#fff" text-anchor="middle">${esc([...c.n][0])}</text><text x="${P.x}" y="${P.y+34}" font-size="7.6" fill="#cfcdf5" text-anchor="middle" stroke="#0a0a1c" stroke-width="3" paint-order="stroke">${esc(c.n.length>6?c.n.slice(0,6)+'…':c.n)}</text></g>`;});
+  N.forEach(c=>{const P=pos[c.n];w+=`<g class="nodeg" data-n="${esc(c.n)}"><circle cx="${P.x}" cy="${P.y}" r="${NR}" fill="#10102a" stroke="${P.c}" stroke-width="2.5"/><circle cx="${P.x}" cy="${P.y}" r="${NR*.8}" fill="${P.c}" fill-opacity=".28"/><text x="${P.x}" y="${P.y+Math.max(2.5,5*NK)}" font-size="${Math.max(5.5,10.8*NK)}" font-weight="700" fill="#fff" text-anchor="middle">${esc([...c.n][0])}</text><text x="${P.x}" y="${P.y+NR+Math.max(8,12*Math.max(NK,.6))}" font-size="${Math.max(5.5,7.6*Math.max(NK,.75))}" fill="#cfcdf5" text-anchor="middle" stroke="#0a0a1c" stroke-width="3" paint-order="stroke">${esc(c.n.length>6?c.n.slice(0,6)+'…':c.n)}</text></g>`;});
   $('web').innerHTML=w;
   $('web').querySelectorAll('.nodeg').forEach(n=>n.onclick=()=>{const nm=n.dataset.n;
     $('web').querySelectorAll('.ed').forEach(l=>{const on=l.dataset.a===nm||l.dataset.b===nm;l.style.opacity=on?1:.12;});
