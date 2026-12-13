@@ -8,9 +8,10 @@ const KINDS = ['story', 'event', 'gate', 'battle', 'duel', 'episode'];
 const MAX_PER_KIND = 1500, MAX_CHAT = 6000;
 
 async function redis(cmds) {
+  if (!R_URL || !R_TOKEN) throw new Error('redis-env-missing');
   const r = await fetch(R_URL + '/pipeline', { method: 'POST', headers: { Authorization: `Bearer ${R_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify(cmds) });
-  const j = await r.json();
-  if (!Array.isArray(j)) throw new Error('redis');
+  const j = await r.json().catch(() => null);
+  if (!Array.isArray(j)) throw new Error('redis: ' + String((j && (j.error || j.message)) || r.status).slice(0, 140));
   return j.map(x => x.result);
 }
 const s = (v, n) => String(v == null ? '' : v).slice(0, n);
@@ -92,7 +93,8 @@ module.exports = async (req, res) => {
       const t = Number(m && m.t); if (!t) return;
       cmds.push(['ZADD', 'chat', String(t), JSON.stringify({ t, n: s(m.n, 24), x: s(m.x, 400), s: m.s ? 1 : 0, c: HEX.test(String(m.c || '')) ? String(m.c) : '' })]);
     });
-    const graph = cleanGraph(b.graph);
+    // 예전 버전 게임이 보낸 캐릭터 정보(v 없음)는 최신 정보를 덮어쓰지 않도록 무시
+    const graph = b.graph && Number(b.graph.v) >= 2 ? cleanGraph(b.graph) : null;
     if (graph) {
       const now = Date.now();
       cmds.push(['SET', 'graph', JSON.stringify(graph)]);
@@ -117,5 +119,5 @@ module.exports = async (req, res) => {
       await redis([...KINDS.map(k => ['ZREMRANGEBYRANK', 'recs:' + k, '0', String(-(MAX_PER_KIND + 1))]), ['ZREMRANGEBYRANK', 'chat', '0', String(-(MAX_CHAT + 1))]]);
     }
     return res.status(200).json({ ok: true, saved: cmds.length });
-  } catch (e) { return res.status(500).json({ error: 'server' }); }
+  } catch (e) { return res.status(500).json({ error: 'server', why: String(e && e.message || e).slice(0, 160) }); }
 };
