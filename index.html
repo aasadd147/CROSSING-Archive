@@ -150,6 +150,12 @@ html.chatm #list{overflow:hidden;padding-right:0}
 .im:hover{transform:translateY(-2px);box-shadow:0 5px 14px color-mix(in srgb,var(--gc) 40%,transparent)}.im.g2{--gc:#5aa8ff}.im.g3{--gc:#ffd86b;animation:rks 2.2s ease-in-out infinite}
 .im b{display:block;font-size:10.5px;color:#fff;line-height:1.3;word-break:keep-all}.im em{font-style:normal;font-size:9px;color:var(--gc);letter-spacing:.04em}.im p{margin:2px 0 0;font-size:9.5px;line-height:1.4;color:#b9b7e0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.im small{display:block;margin-top:2px;font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:340px){.ig{grid-template-columns:1fr}}
+
+.ig{display:flex!important;flex-wrap:wrap;gap:4px!important}
+.im{display:inline-flex;align-items:center;gap:5px;padding:2px 7px!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:help}
+.im b{display:inline!important;font-size:10.5px!important}.im em{font-size:9.5px!important;font-weight:700}
+#tip{position:fixed;z-index:100;max-width:230px;padding:8px 10px;background:#0d0d26;border:1px solid var(--gold2);box-shadow:0 8px 24px rgba(0,0,0,.6);font-size:11px;line-height:1.5;color:#e9e6ff;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+#tip.on{opacity:1;transform:none}#tip b{display:block;color:#fff;font-size:12px}#tip em{font-style:normal;color:var(--gold);font-size:10px}#tip p{margin:3px 0 0;color:#cfcdf5}#tip small{display:block;margin-top:3px;color:var(--muted);font-size:9.5px}
 </style></head><body><div id="wstate">🌀 <b>세계 상태</b><span class="wb"><i style="width:0"></i></span><span>—</span></div><main>
 <header><svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z" fill="#8f7cf0"/><path d="M13 1h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM1 13h2v2H1z" fill="#5aa8ff"/><path d="M7 7h2v2H7z" fill="#fff"/></svg>
 <h1>기록 보관소</h1><div class="orn">ARCHIVE</div></header>
@@ -172,6 +178,18 @@ function kick(){const L=$('list');L.classList.remove('tin');void L.offsetWidth;L
       const a=.25+.45*Math.abs(Math.sin(p.s*1.7));cx.fillStyle='rgba('+p.c+','+a.toFixed(2)+')';cx.shadowColor='rgba('+p.c+',.8)';cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();});}
   requestAnimationFrame(fr);})();
 const SEEN0={};
+(function(){const tp=document.createElement('div');tp.id='tip';document.body.appendChild(tp);let tm=0,ht=0;
+  const hide=()=>{tp.classList.remove('on');clearTimeout(ht);};
+  const show=el=>{const d=el.dataset;tp.innerHTML=`<b>${esc(d.n)}</b><em>${esc(d.e)}</em>${d.d?`<p>${esc(d.d)}</p>`:''}${d.f?`<small>↳ ${esc(d.f)}</small>`:''}`;
+    const r=el.getBoundingClientRect(),w=tp.offsetWidth,h=tp.offsetHeight;let x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-h-8;if(y<8)y=r.bottom+8;
+    tp.style.left=x+'px';tp.style.top=y+'px';tp.classList.add('on');clearTimeout(ht);ht=setTimeout(hide,4500);};
+  document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('.im');if(t)show(t);else hide();});
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.im');if(t)show(t);else hide();});
+  document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.im');clearTimeout(tm);if(t)tm=setTimeout(()=>show(t),380);else hide();},{passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(k=>document.addEventListener(k,()=>clearTimeout(tm),{passive:true}));
+  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.im'))e.preventDefault();});
+  document.addEventListener('scroll',hide,true);})();
+
 const KOUNT=q=>q.split(',').reduce((n,k)=>n+(CNT[k]||0),0);
 function tabs(){$('tabs').innerHTML=TABS.map(([k,l,q])=>`<button data-k="${q}" class="${q===cur?'on':''}">${l}</button>`).join('');
   $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;last=null;CH=[];chDone=false;oldest=null;$('list').innerHTML='';tabs();kick();load();});}
@@ -218,7 +236,7 @@ function drawChars(g){const N=(g&&g.chars)||[];if(!N.length){$('list').innerHTML
     `<div class="pb">`+((p.at&&p.at.length===6)?`<div class="pl">${radar(p.at,mxA,col)}</div>`:'')+
     `<div class="pr"><h4 class="sct">✦ 특기</h4><div class="sg">${Array.from({length:nS},(_,k)=>sk[k]?`<div class="sl on" title="${esc(sk[k][0])}"><b>${esc(sk[k][0])}</b><small>${esc(sk[k][1])} +${sk[k][2]}</small></div>`:'<div class="sl"><span>—</span></div>').join('')}</div>`+
     `<h4 class="sct">⚡ 능력</h4><div class="ag">${Array.from({length:nA},(_,k)=>ua[k]?`<div class="ab on" title="${esc(ua[k][2]||'')}"><b>${esc(ua[k][0])}</b><em>${esc(ua[k][1])}</em>${ua[k][2]?`<p>${esc(ua[k][2])}</p>`:''}</div>`:'<div class="ab"><span>— 비어 있음</span></div>').join('')}</div></div></div>`+
-    `<h4 class="sct">🎒 아이템</h4>`+((p.it&&p.it.length)?`<div class="ig">${p.it.slice().reverse().map(x=>`<div class="im g${Math.min(3,x[4]||1)}" title="${esc(x[1])}"><b>${esc(x[0])}</b><em>${esc(x[2])} +${x[4]||1}</em>${x[1]?`<p>${esc(x[1])}</p>`:''}${x[3]?`<small>↳ ${esc(x[3])}</small>`:''}</div>`).join('')}</div>`:'<p class="noit">아직 가진 아이템이 없어요.</p>')+
+    `<h4 class="sct">🎒 아이템</h4>`+((p.it&&p.it.length)?`<div class="ig">${p.it.slice().reverse().map(x=>`<span class="im g${Math.min(3,x[4]||1)}" data-n="${esc(x[0])}" data-e="${esc(x[2])} +${x[4]||1}" data-d="${esc(x[1])}" data-f="${esc(x[3])}"><b>${esc(x[0])}</b><em>+${x[4]||1}</em></span>`).join('')}</div>`:'<p class="noit">아직 가진 아이템이 없어요.</p>')+
     `<div class="more">`+
     (F.length?`<dl>${F.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'')+
     ((p.lines&&p.lines.length)?`<div class="qt">${p.lines.map(l=>`<p>“${esc(l.replace(/^["“”]+|["“”]+$/g,''))}”</p>`).join('')}</div>`:'')+
