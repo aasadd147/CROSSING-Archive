@@ -402,7 +402,7 @@ function kick(){const L=$('list');L.classList.remove('tin');if(cur==='chat')retu
       const a=.25+.45*Math.abs(Math.sin(p.s*1.7));cx.fillStyle='rgba('+p.c+','+a.toFixed(2)+')';cx.shadowColor='rgba('+p.c+',.8)';cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();});}
   requestAnimationFrame(fr);})();
 const SEEN0={};
-document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.card.hb');if(!c||e.target.closest('.tr,.im'))return;if(String(getSelection&&getSelection()).length)return;c.classList.toggle('open');});
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.card.hb');if(!c||e.target.closest('.im,a,button,input'))return;if(String(getSelection&&getSelection()).length)return;c.classList.toggle('open');});
 
 (function(){const tp=document.createElement('div');tp.id='tip';document.body.appendChild(tp);let tm=0,ht=0;
   const hide=()=>{tp.classList.remove('on');clearTimeout(ht);};
