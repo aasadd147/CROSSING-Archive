@@ -36,6 +36,11 @@ function cleanGraph(g) {
   const pairs = (Array.isArray(g.pairs) ? g.pairs : []).map(p => [s(p && p[0], 24), s(p && p[1], 24)]).filter(p => names.has(p[0]) && names.has(p[1]));
   return { chars, bonds, pairs, e: Math.max(0, Math.min(12, Math.round(Number(g.e) || 0))), ep: Math.max(0, Math.min(100, Math.round(Number(g.ep) || 0))) };
 }
+function metaOf(g) {
+  const str = JSON.stringify(g.chars || []); let h = 5381;
+  for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+  return { e: g.e || 0, ep: g.ep || 0, h: String(h) + ':' + str.length };
+}
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (!R_URL || !R_TOKEN) return res.status(503).json({ error: 'storage' });
@@ -53,6 +58,17 @@ module.exports = async (req, res) => {
         rs.forEach((v, i) => { out[idx[i][0]][idx[i][1]] += Number(v) || 0; });
         return res.status(200).json({ days: out });
       }
+      if (q.wstate) {
+        // 가벼운 상태 확인: 세계 상태 막대와 캐릭터 정보가 바뀌었는지만 알려 줘요 (대역폭 절약)
+        let [m] = await redis([['GET', 'gmeta']]);
+        let meta = null; try { meta = m ? JSON.parse(m) : null; } catch (e) {}
+        if (!meta) {
+          const [g] = await redis([['GET', 'graph']]);
+          let gr = null; try { gr = g ? JSON.parse(g) : null; } catch (e) {}
+          if (gr) { meta = metaOf(gr); await redis([['SET', 'gmeta', JSON.stringify(meta)]]); }
+        }
+        return res.status(200).json(meta || {});
+      }
       if (q.graph) {
         const [g, sn] = await redis([['GET', 'graph'], ['ZRANGE', 'bsnap', '-150', '-1']]);
         let graph = null; try { graph = g ? JSON.parse(g) : null; } catch (e) {}
@@ -65,6 +81,10 @@ module.exports = async (req, res) => {
       }
       const n = Math.max(1, Math.min(40, Number(q.n) || 20));
       const max = q.before ? '(' + Number(q.before) : '+inf';
+      if (q.kind === 'chat' && q.since) {
+        const [m] = await redis([['ZRANGEBYSCORE', 'chat', '(' + Number(q.since), '+inf', 'LIMIT', '0', '60']]);
+        return res.status(200).json({ items: (m || []).map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(Boolean).reverse() });
+      }
       if (q.kind === 'chat') {
         const [m] = await redis([['ZREVRANGEBYSCORE', 'chat', max, '-inf', 'LIMIT', '0', String(Math.min(200, n * 5))]]);
         return res.status(200).json({ items: (m || []).map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(Boolean) });
@@ -97,7 +117,7 @@ module.exports = async (req, res) => {
     const graph = b.graph && Number(b.graph.v) >= 2 ? cleanGraph(b.graph) : null;
     if (graph) {
       const now = Date.now();
-      cmds.push(['SET', 'graph', JSON.stringify(graph)]);
+      cmds.push(['SET', 'graph', JSON.stringify(graph)], ['SET', 'gmeta', JSON.stringify(metaOf(graph))]);
       const [last] = await redis([['ZREVRANGE', 'bsnap', '0', '0', 'WITHSCORES']]);
       let ok = true;
       if (last && last.length >= 2) {
