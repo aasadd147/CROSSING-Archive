@@ -287,6 +287,7 @@ details{margin-top:10px}details>summary{display:flex;justify-content:flex-end}
 .cm .cav.ph{display:block}.cm .cav img,.ron i img{width:100%;height:100%;object-fit:contain;display:block}
 
 .csys:not(.csg){background:none;border:0;border-radius:0;padding:2px 14px;box-shadow:none}
+.cm:not(.nm):not(.ty){animation:none}
 </style></head><body><div id="wstate">🌀 <b>세계 상태</b><span class="wb"><i style="width:0"></i></span><span>—</span></div><main>
 <header><svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z" fill="#8f7cf0"/><path d="M13 1h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM1 13h2v2H1z" fill="#5aa8ff"/><path d="M7 7h2v2H7z" fill="#fff"/></svg>
 <h1>기록 보관소</h1><div class="orn">ARCHIVE</div></header>
@@ -491,13 +492,13 @@ function findCh(n){n=n||'';return CMAP.find(c=>c.n===n)||CMAP.find(c=>n&&(c.n.in
 function msgHTML(m){if(m.s)return`<div class="csys${/달성|획득|해금|🎁|💞|레벨/.test(m.x||'')?' csg':''}">${esc(m.x)}</div>`;const fc=findCh(m.n);if(fc&&fc.c)m=Object.assign({},m,{c:fc.c});let x=m.x||'',act='';const mm=x.match(/^\((.+?)\)\s*(.*)$/s);if(mm){act=mm[1];x=mm[2];}
   return`<div class="cm" style="--c:${m.c||'hsl('+hue(m.n)+' 75% 66%)'}"><div class="cav${fc&&fc.p&&fc.p.img?' ph':''}">${fc&&fc.p&&fc.p.img?`<img src="${esc(fc.p.img)}" alt="">`:esc([...(m.n||'?')][0]||'?')}</div><div><div class="cn">${esc(m.n)}<small>${tm(m.t)}</small></div>${act?`<div class="actout">${esc(act)}</div>`:''}${x?`<div class="bub">${esc(x)}</div>`:''}</div></div>`;}
 function drawRoom(keep){let rb=$('rbody');if(!rb){$('list').innerHTML=`<div class="room"><div class="rstar">${[[8,12],[30,40],[52,20],[74,60],[90,30],[18,80],[64,88],[44,70],[84,84],[24,26]].map((p,i)=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:${(i*.45).toFixed(2)}s"></i>`).join('')}</div><div class="rhead">🌀 대기실 <small id="rcount"></small><div class="ron" id="ron"></div></div><div class="rbody" id="rbody"></div></div>`;rb=$('rbody');}
-  const prevH=rb.scrollHeight,prevT=rb.scrollTop,bottom=prevH-prevT-rb.clientHeight<80;let h='',d='';
+  const prevH=rb.scrollHeight,prevT=rb.scrollTop,bottom=prevH-prevT-rb.clientHeight<80,pmx=+rb.dataset.mx||0;let h='',d='';
   if(!chDone&&CH.length)h+='<button id="older">이전 대화 더 보기</button>';
-  CH.forEach(m=>{const dd=day(m.t);if(dd!==d){d=dd;h+=`<div class="day"><span>${esc(dd)}</span></div>`;}h+=msgHTML(m);});
-  rb.innerHTML=h||'<p class="muted">아직 대화가 없어요.</p>';try{const seen=new Map();for(let i=CH.length-1;i>=0&&seen.size<5;i--){const m=CH[i];if(m.s||!m.n||seen.has(m.n))continue;seen.set(m.n,m.t);}
+  CH.forEach(m=>{const dd=day(m.t);if(dd!==d){d=dd;h+=`<div class="day"><span>${esc(dd)}</span></div>`;}h+=pmx&&m.t>pmx?msgHTML(m).replace('class="cm"','class="cm nm"'):msgHTML(m);});
+  rb.innerHTML=h||'<p class="muted">아직 대화가 없어요.</p>';rb.dataset.mx=CH.length?Math.max(...CH.map(m=>m.t||0)):0;try{const seen=new Map();for(let i=CH.length-1;i>=0&&seen.size<5;i--){const m=CH[i];if(m.s||!m.n||seen.has(m.n))continue;seen.set(m.n,m.t);}
     $('ron').innerHTML=[...seen].map(([n,t])=>{const c=findCh(n),col=(c&&c.c)||'hsl('+hue(n)+' 75% 66%)',im=c&&c.p&&c.p.img;return`<i class="${Date.now()-t<1800000?'':'off'}" style="--c:${esc(col)}" title="${esc(n)}">${im?`<img src="${esc(im)}" alt="">`:esc([...n][0]||'?')}</i>`;}).join('');}catch(e){}$('rcount').textContent=CNT.chat?CNT.chat+'줄':'';
   if($('older'))$('older').onclick=()=>loadChat(true);
-  if(keep==='top')rb.scrollTop=rb.scrollHeight-prevH+prevT;else if(keep==='bottom'||bottom)rb.scrollTop=rb.scrollHeight;else rb.scrollTop=prevT;}
+  if(keep==='top')rb.scrollTop=rb.scrollHeight-prevH+prevT;else if(keep==='bottom'||bottom){rb.scrollTop=rb.scrollHeight;if(keep==='bottom'){requestAnimationFrame(()=>{rb.scrollTop=rb.scrollHeight;});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{rb.scrollTop=rb.scrollHeight;});}}else rb.scrollTop=prevT;}
 async function loadChat(older){if(busy)return;busy=true;
   try{const r=await fetch(`/api/archive?kind=chat${older&&oldest?'&before='+oldest:''}&n=40`,{cache:'no-store'});const j=await r.json();const it=(j.items||[]).slice().reverse();
     if(older){CH=it.concat(CH);}else{CH=it;}
