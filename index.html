@@ -140,7 +140,7 @@ html.chatm #list{overflow:hidden;padding-right:0}
 .pl .rdr{max-width:none;margin:0}.rdr text{font-size:9.3px}
 .pr .sct{margin:0 0 4px;font-size:10px}.pr .sct+.sg+.sct{margin-top:8px}
 .sg{grid-template-columns:repeat(2,1fr)!important;gap:4px!important}.ag{grid-template-columns:1fr!important;gap:4px!important}
-.sl,.ab{min-height:34px;padding:4px 6px}.sl b,.ab b{font-size:10.5px}.sl small{font-size:9px}.ab p{font-size:9.5px;margin:1px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ab em{font-size:8.5px;margin-left:5px}.ab.on b{display:inline}
+.sl,.ab{min-height:34px;padding:4px 6px}.sl b,.ab b{font-size:10.5px}.sl small{font-size:9px}.ab p{font-size:9.5px;margin:1px 0 0;display:-webkit-box;}.ab em{font-size:8.5px;margin-left:5px}.ab.on b{display:inline}
 .ab.on{display:block}.ab:not(.on){display:flex}
 .pc .xpb{margin:8px 0 0;height:12px}.pc .one{margin:7px 0 0}.pc .tgl{margin-top:8px;padding:6px}
 @media(max-width:340px){.pb{grid-template-columns:1fr}}
@@ -148,7 +148,7 @@ html.chatm #list{overflow:hidden;padding-right:0}
 .ig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.noit{margin:0;font-size:10.5px;color:#4a4a7a}
 .im{--gc:#8f8fbd;padding:5px 7px;border:1px solid color-mix(in srgb,var(--gc) 55%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--gc) 14%,#0a0a1c),#0a0a1c);transition:transform .2s,box-shadow .2s;min-width:0}
 .im:hover{transform:translateY(-2px);box-shadow:0 5px 14px color-mix(in srgb,var(--gc) 40%,transparent)}.im.g2{--gc:#5aa8ff}.im.g3{--gc:#ffd86b;animation:rks 2.2s ease-in-out infinite}
-.im b{display:block;font-size:10.5px;color:#fff;line-height:1.3;word-break:keep-all}.im em{font-style:normal;font-size:9px;color:var(--gc);letter-spacing:.04em}.im p{margin:2px 0 0;font-size:9.5px;line-height:1.4;color:#b9b7e0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.im small{display:block;margin-top:2px;font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.im b{display:block;font-size:10.5px;color:#fff;line-height:1.3;word-break:keep-all}.im em{font-style:normal;font-size:9px;color:var(--gc);letter-spacing:.04em}.im p{margin:2px 0 0;font-size:9.5px;line-height:1.4;color:#b9b7e0;display:-webkit-box;word-break:keep-all;overflow-wrap:anywhere}.im small{display:block;margin-top:2px;font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:340px){.ig{grid-template-columns:1fr}}
 
 .ig{display:flex!important;flex-wrap:wrap;gap:4px!important}
@@ -331,6 +331,7 @@ details{margin-top:10px}details>summary{display:flex;justify-content:flex-end}
 .bkv .bkz{position:absolute;top:0;bottom:0;width:50%;z-index:3;display:block;transition:background .25s}.bkv .bkz.l{left:0;cursor:w-resize}.bkv .bkz.r{right:0;cursor:e-resize}
 
 .bkv .bkz.off{cursor:default;pointer-events:none}
+.im small,.vs .fo small,.dz .fo small,.bza small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.ab p{overflow:visible}.sl,.ab{min-height:34px;height:auto}
 </style></head><body><div id="wstate">🌀 <b>세계 상태</b><span class="wb"><i style="width:0"></i></span><span>—</span></div><main>
 <header><svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z" fill="#8f7cf0"/><path d="M13 1h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM1 13h2v2H1z" fill="#5aa8ff"/><path d="M7 7h2v2H7z" fill="#fff"/></svg>
 <h1>기록 보관소</h1><div class="orn">ARCHIVE</div></header>
@@ -376,7 +377,7 @@ function fa(n){const c=findCh(n),col=(c&&c.c)||'#8f7cf0',im=c&&c.p&&c.p.img;retu
 function vsOf(r){if(r.kind==='battle'){const t=/^(.+) 승리$/.exec(r.title||''),m=/^vs (.+)$/.exec(r.sub||'');if(!t||!m)return null;const pt=m[1].split(' · ');return{w:t[1].split('·'),l:pt[0].split('·'),f:pt[1]||'',res:1,team:1};}
   if(r.kind==='duel'){const m=/^(.+?) vs (.+)$/.exec(r.sub||'');if(!m)return null;const sm=/(\d+)\s*:\s*(\d+)\s*$/.exec(r.title||''),sc=sm?[Math.max(+sm[1],+sm[2]),Math.min(+sm[1],+sm[2])]:null;const wn=((/」\s*(.+?)\s*승리/.exec(r.title||'')||[])[1]||'').trim();const A=m[1].trim(),B=m[2].trim();
     if(wn&&(wn===B||B.includes(wn)))return{w:[B],l:[A],f:'',res:1,sc};if(wn&&(wn===A||A.includes(wn)))return{w:[A],l:[B],f:'',res:1,sc};return{w:[A],l:[B],f:'',res:0,sc};}return null;}
-function rwOf(r){return(r.how||[]).filter(x=>/🎁/.test(x)).map(x=>{const g=/🎁\s*(.+?)이\(가\)\s*\[(.+?)\]을\(를\)\s*얻었다(?:\s*\(([^()]*)\))?/.exec(x);if(g)return{o:g[1],n:g[2],d:'',e:g[3]||''};const m=/🎁\s*(.+?)이\(가\)\s*\[(.+?)\]\s*획득!?(?:\s*[—-]\s*(.*?))?(?:\s*\(([^()]*)\))?\s*$/.exec(x);return m?{o:m[1],n:m[2],d:m[3]||'',e:m[4]||''}:{o:'',n:String(x).replace(/^🎁\s*/,'').slice(0,44),d:'',e:''};});}
+function rwOf(r){return(r.how||[]).filter(x=>/🎁/.test(x)).map(x=>{const g=/🎁\s*(.+?)이\(가\)\s*\[(.+?)\]을\(를\)\s*얻었다(?:\s*\(([^()]*)\))?/.exec(x);if(g)return{o:g[1],n:g[2],d:'',e:g[3]||''};const m=/🎁\s*(.+?)이\(가\)\s*\[(.+?)\]\s*획득!?(?:\s*[—-]\s*(.*?))?(?:\s*\(([^()]*)\))?\s*$/.exec(x);return m?{o:m[1],n:m[2],d:m[3]||'',e:m[4]||''}:{o:'',n:String(x).replace(/^🎁\s*/,''),d:'',e:''};});}
 const EVTH={'로코':['💘','#ff7aa8','LOVE COMEDY',1],'에로🔞':['💘','#ff7aa8','LOVE COMEDY',1],'스릴러':['🔪','#a58cff','THRILLER'],'추리':['🔍','#5aa8ff','MYSTERY'],'의뢰':['📜','#d8b979','REQUEST'],'임무':['🎯','#f0a95b','MISSION'],'데스게임':['💀','#ff5a6e','DEATH GAME',0,1],'탈출게임':['🚪','#7be0a6','ESCAPE'],'데이트':['☕','#ff9ec4','DATE',1],'학습·연습':['📚','#8fd0ff','TRAINING'],'게이트':['🌀','#8f7cf0','GATE'],'대결 신청':['⚔','#ff8f6b','DUEL'],'관계의 균열':['💔','#ff7a9a','RIFT'],'축제':['🎪','#ffc857','FESTIVAL'],'구조':['🚑','#6be0d0','RESCUE'],'잠입':['🕶','#9aa3c8','HEIST'],'괴담':['👻','#b79cff','HAUNT'],'거래·흥정':['🛒','#e6c36b','TRADE']};
 const ROLLRE=/^(?:🎲|↳)?\s*(.+?)\s+(\S+)\s+d20\((\d+)\)\s*(.*?)\s*=\s*(-?\d+)\s*vs\s*(?:DC\s*)?(\d+)\s*(?:→\s*(.+))?$/;
 function evSteps(r,isMys){const fa=(r.full||[]).filter(x=>x.t==='act').map(x=>x.x),L=fa.length?fa:(r.how||[]).filter(x=>!/🎁/.test(x));const st=[],cl=[];
@@ -386,7 +387,7 @@ function evSteps(r,isMys){const fa=(r.full||[]).filter(x=>x.t==='act').map(x=>x.
     const pm=/^([^\s:\[\]「」🎯🔎🎲][^:\[\]「」]{0,22}):\s*(.*)$/.exec(x);if(pm){st.push({who:pm[1],t:pm[2]});return;}
     if(isMys&&!/[→]/.test(x)&&x.length>3&&!/^[🎯🎲]/.test(x)){cl.push(x);return;}
     st.push({t:x.replace(/^🎯\s*/,'')});});
-  st.forEach(o=>{o.t=o.t.replace(/\s*→\s*판정\s*(?:대?성공|대?실패)[^]*$/,'');if(o.roll)o.ok=o.roll.ok;});return{st:st.slice(0,12),more:Math.max(0,st.length-12),cl:cl.slice(0,8)};}
+  st.forEach(o=>{o.t=o.t.replace(/\s*→\s*판정\s*(?:대?성공|대?실패)[^]*$/,'');if(o.roll)o.ok=o.roll.ok;});return{st:st,more:0,cl:cl};}
 const EVFX={'로코':['💗','💕','💗','💞'],'에로🔞':['💗','💕','💗','💞'],'데이트':['☕','💕','🌸','💗'],'추리':['🔍','❓','🔎','💡'],'학습·연습':['📚','✏️','💡','⭐'],'스릴러':['🔪','👁','🌑','❗'],'의뢰':['📜','⭐','🪙','✉️'],'임무':['🎯','⭐','🚩','⚡'],'데스게임':['💀','⚠️','☠️','⏳'],'탈출게임':['🚪','🗝️','⏳','💨'],'게이트':['🌀','✨','🌌','🌀'],'대결 신청':['⚔','💥','🔥','⚡'],'관계의 균열':['💔','🥀','💧','💔'],'축제':['🎉','🎆','🎊','🎈','✨'],'구조':['🚑','➕','🆘','💊'],'잠입':['🕶','👣','🌙','🤫'],'괴담':['👻','🕯️','🌫️','🦇'],'거래·흥정':['🛒','🪙','💰','🧾'],'세계 침식':['🌀','🌑','✨','🌀']};
 const EVDN={'축제':1,'학습·연습':1,'관계의 균열':1};
 function evFx(name,ok){const L=EVFX[name];if(!L)return'';const dn=EVDN[name],pos=[14,32,50,68,84,24,60];return`<div class="hw">${L.map((e,i)=>`<span class="hp${dn?' dn':''}" style="left:${pos[i%pos.length]}%;animation-delay:${(i*0.9).toFixed(1)}s">${e}</span>`).join('')}</div>`;}
@@ -394,8 +395,8 @@ function evHTML(r,isNew){const rm=/^관계의 균열 — (.+)$/.exec(r.title||''
   const th=tm?(EVTH[tm[1]]||['📌','#8f7cf0',String(tm[1]).toUpperCase()]):er?['🌀','#e3665b','EROSION']:[r.icon||'📌','#8f7cf0','EVENT'];
   const name=tm?tm[1]:er?'세계 침식':'이벤트',ttl=tm?tm[2]:r.title,pk=!!th[3],dg=!!th[4];
   const dn=(name==='에로🔞'||name==='로코')?'로코🔞':name;const {st,more,cl}=evSteps(r,name==='추리');const rw=rwOf({how:(r.how||[]).concat((r.full||[]).filter(x=>x.t==='sys'&&/🎁/.test(x.x)).map(x=>x.x))});
-  const fx=(r.full||[]).filter(x=>x.t==='sys'&&!/🎁/.test(x.x)&&/(경험치|호감|관계|📚|🌟|💞)/.test(x.x)).slice(0,5).map(x=>x.x.replace(/^[^\w가-힣]+\s*/,'').slice(0,40));
-  if(rsp&&rsp[1])fx.unshift(rsp[1].slice(0,40));const stamp=er?'':r.ok===true?(pk?'<span class="stp pk">♥</span>':'<span class="stp">CLEAR</span>'):r.ok===false?'<span class="stp ng">FAILED</span>':'';
+  const fx=(r.full||[]).filter(x=>x.t==='sys'&&!/🎁/.test(x.x)&&/(경험치|호감|관계|📚|🌟|💞)/.test(x.x)).slice(0,5).map(x=>x.x.replace(/^[^\w가-힣]+\s*/,''));
+  if(rsp&&rsp[1])fx.unshift(rsp[1]);const stamp=er?'':r.ok===true?(pk?'<span class="stp pk">♥</span>':'<span class="stp">CLEAR</span>'):r.ok===false?'<span class="stp ng">FAILED</span>':'';
   const body=r.full&&r.full.length?tr(r.full,r.cols):[...(r.how||[]).filter(x=>!/🎁/.test(x)||!rw.length).map(x=>`<p class="sys">${esc(x)}</p>`),r.epi?`<p class="narr">${esc(r.epi)}</p>`:''].join('');
   const av=n=>{const c=findCh(n),col=(c&&c.c)||'#8f7cf0',im=c&&c.p&&c.p.img;return`<i style="--c:${esc(col)}" title="${esc(n)}">${im?`<img src="${esc(im)}" alt="">`:esc([...String(n)][0]||'?')}</i>`;};
   const rf=name==='관계의 균열',tp='⚠ CAUTION ⚠ 관계 붕괴 ⚠ DO NOT CROSS '.repeat(8);
