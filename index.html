@@ -305,7 +305,7 @@ function drawChars(g){const N=(g&&g.chars)||[];if(!N.length){$('list').innerHTML
   $('list').querySelectorAll('.tgl').forEach(b=>b.onclick=()=>{const a=b.closest('.pc'),o=a.classList.toggle('open');b.textContent=o?'접기 ▴':'자세히 보기 ▾';});
   const cn=$('list').querySelector('.cnav');
   if(cn){cn.onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=$('pc'+b.dataset.go);t&&t.classList.add('open');t&&(t.querySelector('.tgl').textContent='접기 ▴');t&&t.scrollIntoView({behavior:'smooth',block:'start'});};loopNav(cn);}}
-function loopNav(cn){if(cn.scrollWidth<=cn.clientWidth+4)return;const one=cn.innerHTML;cn.insertAdjacentHTML('beforeend',one+one);let W=cn.scrollWidth/3;cn.scrollLeft=W;
+function loopNav(cn){if(cn.scrollWidth<=cn.clientWidth+4)return;const one=cn.innerHTML;cn.insertAdjacentHTML('beforeend',one+one);let W=cn.scrollWidth/3;const stp=cn.children[1].offsetLeft-cn.children[0].offsetLeft;cn.scrollLeft=W+(((stp/2-cn.clientWidth)%stp)+stp)%stp;
   cn.addEventListener('scroll',()=>{W=cn.scrollWidth/3;const l=cn.scrollLeft;if(l<W*.5)cn.scrollLeft=l+W;else if(l>=W*2.5)cn.scrollLeft=l-W;},{passive:true});
   cn.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();cn.scrollLeft+=e.deltaY;}},{passive:false});}
 /* ---------- 📊 통계: 활동 달력 · 관계도 · 호감도 변화 ---------- */
