@@ -333,11 +333,15 @@ details{margin-top:10px}details>summary{display:flex;justify-content:flex-end}
 .bkv .bkz.off{cursor:default;pointer-events:none}
 .im small,.vs .fo small,.dz .fo small,.bza small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.ab p{overflow:visible}.sl,.ab{min-height:34px;height:auto}
 .bkp .ks span,.bkp .ka,.bkp .kz{white-space:pre-line}.bkp .kn+.kn{margin-top:.55em}.tr .narr,.tr .say span,.tr .act,.tr .sys{white-space:pre-line}
+.rin{position:relative;z-index:1;flex:none;display:flex;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);background:linear-gradient(180deg,#10102c,#0b0b22);pointer-events:none;user-select:none}
+.rin .rfk{flex:1;min-width:0;height:36px;display:flex;align-items:center;padding:0 14px;border:1px solid rgba(143,124,240,.35);border-radius:18px;background:rgba(5,5,18,.75);color:var(--muted);font:13px var(--sans)}
+.rin .rsd{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#3a2f7a,#241d55);border:1px solid var(--gold2);color:var(--gold);font-size:14px;opacity:.7}
 </style></head><body><div id="wstate">🌀 <b>세계 상태</b><span class="wb"><i style="width:0"></i></span><span>—</span></div><main>
 <header><svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z" fill="#8f7cf0"/><path d="M13 1h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM1 13h2v2H1z" fill="#5aa8ff"/><path d="M7 7h2v2H7z" fill="#fff"/></svg>
 <h1>기록 보관소</h1><div class="orn">ARCHIVE</div></header>
 <canvas id="fx"></canvas><nav id="tabs"></nav><div id="list"></div><button id="more" style="display:none">더 보기</button>
 <script>
+(function(){const J=Response.prototype.json;Response.prototype.json=function(){return J.call(this).then(d=>{try{return JSON.parse(JSON.stringify(d).replace(/에로(?![가-힣])🔞?/g,'로코🔞'));}catch(e){return d;}});};})();
 const TABS=[['chat','💬 대기실','chat'],['chars','🧑 캐릭터','chars'],['event','📌 이벤트','event,gate,battle,duel,episode'],['story','📖 스토리','story'],['stats','📊 통계','stats']];
 const CNT={};let cur='chat',last=null,busy=false;
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -559,7 +563,7 @@ let CMAP=[];
 function findCh(n){n=n||'';return CMAP.find(c=>c.n===n)||CMAP.find(c=>n&&(c.n.includes(n)||n.includes(c.n)));}
 function msgHTML(m){if(m.s)return`<div class="csys${/달성|획득|해금|🎁|💞|레벨/.test(m.x||'')?' csg':''}">${esc(m.x)}</div>`;const fc=findCh(m.n);if(fc&&fc.c)m=Object.assign({},m,{c:fc.c});let x=m.x||'',act='';const mm=x.match(/^\((.+?)\)\s*(.*)$/s);if(mm){act=mm[1];x=mm[2];}
   return`<div class="cm" style="--c:${m.c||'hsl('+hue(m.n)+' 75% 66%)'}"><div class="cav${fc&&fc.p&&fc.p.img?' ph':''}">${fc&&fc.p&&fc.p.img?`<img src="${esc(fc.p.img)}" alt="">`:esc([...(m.n||'?')][0]||'?')}</div><div><div class="cn">${esc(m.n)}<small>${tm(m.t)}</small></div>${act?`<div class="actout">${esc(act)}</div>`:''}${x?`<div class="bub">${esc(x)}</div>`:''}</div></div>`;}
-function drawRoom(keep){let rb=$('rbody');if(!rb){$('list').innerHTML=`<div class="room"><div class="rstar">${[[8,12],[30,40],[52,20],[74,60],[90,30],[18,80],[64,88],[44,70],[84,84],[24,26]].map((p,i)=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:${(i*.45).toFixed(2)}s"></i>`).join('')}</div><div class="rhead">🌀 대기실 <small id="rcount"></small><div class="ron" id="ron"></div></div><div class="rbody" id="rbody"></div></div>`;rb=$('rbody');}
+function drawRoom(keep){let rb=$('rbody');if(!rb){$('list').innerHTML=`<div class="room"><div class="rstar">${[[8,12],[30,40],[52,20],[74,60],[90,30],[18,80],[64,88],[44,70],[84,84],[24,26]].map((p,i)=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:${(i*.45).toFixed(2)}s"></i>`).join('')}</div><div class="rhead">🌀 대기실 <small id="rcount"></small><div class="ron" id="ron"></div></div><div class="rbody" id="rbody"></div><div class="rin" aria-hidden="true"><div class="rfk"><span>메시지 입력…</span></div><b class="rsd">➤</b></div></div>`;rb=$('rbody');}
   const prevH=rb.scrollHeight,prevT=rb.scrollTop,bottom=prevH-prevT-rb.clientHeight<80,pmx=+rb.dataset.mx||0;let h='',d='';
   if(!chDone&&CH.length)h+='<button id="older">이전 대화 더 보기</button>';
   const anim=!pmx,n0=CH.length;CH.forEach((m,mi)=>{const dd=day(m.t);if(dd!==d){d=dd;h+=`<div class="day"><span>${esc(dd)}</span></div>`;}h+=(anim||m.t>pmx)?msgHTML(m).replace('class="cm" style="','class="cm nm" style="'+(anim&&mi>=n0-9?`animation-delay:${(mi-(n0-9))*50}ms;`:'')):msgHTML(m);});
