@@ -156,6 +156,38 @@ html.chatm #list{overflow:hidden;padding-right:0}
 .im b{display:inline!important;font-size:10.5px!important}.im em{font-size:9.5px!important;font-weight:700}
 #tip{position:fixed;z-index:100;max-width:230px;padding:8px 10px;background:#0d0d26;border:1px solid var(--gold2);box-shadow:0 8px 24px rgba(0,0,0,.6);font-size:11px;line-height:1.5;color:#e9e6ff;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 #tip.on{opacity:1;transform:none}#tip b{display:block;color:#fff;font-size:12px}#tip em{font-style:normal;color:var(--gold);font-size:10px}#tip p{margin:3px 0 0;color:#cfcdf5}#tip small{display:block;margin-top:3px;color:var(--muted);font-size:9.5px}
+
+/* ===== 이벤트 카드 (게임 느낌) ===== */
+.eq{--tc:#8f7cf0;border-top:3px solid var(--tc)!important;background:linear-gradient(170deg,color-mix(in srgb,var(--tc) 14%,#12122c),#0d0d24 60%)!important}
+.eq .bn{display:flex;align-items:center;gap:10px}.eq .pl{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px;background:#0a0a1c;border:2px solid var(--tc);box-shadow:0 0 14px color-mix(in srgb,var(--tc) 55%,transparent)}
+.eq .tp{font:800 9px var(--sans);letter-spacing:.22em;color:var(--tc)}.eq h3{margin:1px 0 0;font:600 14.5px var(--serif);color:#fff}
+.eq .pt{display:flex;align-items:center;margin:10px 0 0 2px}.eq .pt i{width:26px;height:26px;margin-right:-6px;display:grid;place-items:center;overflow:hidden;font:700 12px var(--serif);font-style:normal;color:var(--c);background:#0a0a1c;border:2px solid var(--c);border-radius:50%}.eq .pt i img{width:100%;height:100%;image-rendering:pixelated}
+.eq .pt span{margin-left:14px;font-size:10px;color:var(--muted)}
+.eq .tl{position:relative;margin:12px 0 0 6px;padding-left:18px;border-left:2px dashed color-mix(in srgb,var(--tc) 45%,transparent)}
+.eq .st{position:relative;margin:0 0 10px}.eq .st:before{content:"";position:absolute;left:-25px;top:3px;width:12px;height:12px;background:#0a0a1c;border:2px solid var(--tc);border-radius:50%}
+.eq .st.ok:before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 8px var(--ok)}.eq .st.no:before{background:var(--ng);border-color:var(--ng);box-shadow:0 0 8px var(--ng)}
+.eq .st p{margin:0;font-size:11.5px;color:#e4e2ff;line-height:1.55;word-break:break-word}.eq .st p b{color:var(--tc);font-weight:700;margin-right:5px}
+.dc{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:2px 8px 2px 4px;max-width:100%;font-size:10px;color:#cfcdf5;background:rgba(5,5,18,.7);border:1px solid #232352}
+.dc .d{width:24px;height:24px;flex:none;display:grid;place-items:center;font:800 11px var(--sans);color:#fff;background:linear-gradient(145deg,#5b4bd0,#2c2480);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.dc b{color:#fff}.dc .r{font-weight:800}.dc .r.ok{color:var(--ok)}.dc .r.no{color:var(--ng)}
+.dc.crit{border-color:#ffd86b;box-shadow:0 0 10px rgba(255,216,107,.5);animation:rks 2.2s ease-in-out infinite}.dc.crit .d{background:linear-gradient(145deg,#ffd86b,#c08a1c);color:#1a1000}.dc.fum{border-color:var(--ng)}.dc.fum .d{background:linear-gradient(145deg,#ff5a6e,#7a1020)}
+.eq .cl{margin:10px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--gold);letter-spacing:.1em}.eq .cl i{width:22px;height:28px;display:grid;place-items:center;font-style:normal;font-size:12px;border:1px solid var(--gold2);color:var(--gold);background:rgba(216,185,121,.12);box-shadow:0 0 8px rgba(216,185,121,.3);cursor:help}
+.eq .rwz{margin:10px 0 0;display:flex;gap:6px;flex-wrap:wrap}.eq .rwz span{padding:2px 9px;font-size:10.5px;border:1px solid var(--tc);color:#fff;background:color-mix(in srgb,var(--tc) 16%,transparent)}
+.eq.hs .bn{padding-right:104px}.stp{position:absolute;right:12px;top:16px;padding:2px 12px;font:900 18px var(--serif);letter-spacing:.14em;color:var(--ok);border:3px double currentColor;transform:rotate(-12deg);opacity:.9;text-shadow:0 0 10px currentColor;animation:stp .55s cubic-bezier(.2,.9,.3,1) .25s backwards;pointer-events:none}.stp.ng{color:var(--ng)}.stp.pk{color:#ff8fb8}
+@keyframes stp{from{opacity:0;transform:rotate(-12deg) scale(2.6)}60%{transform:rotate(-12deg) scale(.9)}}
+.hw{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hp{position:absolute;bottom:-10px;font-size:16px;opacity:0;animation:hpf 3.6s ease-in infinite}@keyframes hpf{10%{opacity:.8}100%{transform:translateY(-130px) scale(1.3);opacity:0}}
+.eq.dg{box-shadow:inset 0 0 50px rgba(255,60,90,.18),0 10px 28px rgba(0,0,0,.38)!important}
+details{margin-top:10px}details>summary{display:flex;justify-content:flex-end}
+@media (prefers-reduced-motion:reduce){.hp{display:none}}
+
+.card.hb{cursor:pointer}.cv{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}.card.open .cv{grid-template-rows:1fr}.cvi{overflow:hidden;min-height:0}.card.open .tr{margin-top:12px;cursor:auto}
+.card.hb .tr{margin-top:0}
+@media (prefers-reduced-motion:reduce){.cv{transition:none}}
+
+.tg1{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:9px 14px;cursor:pointer;color:var(--gold);font:600 11px var(--sans);letter-spacing:.1em;background:linear-gradient(90deg,rgba(143,124,240,.18),rgba(143,124,240,.04));border:1px solid var(--line);transition:background .2s,border-color .2s}
+.tg1:hover{border-color:var(--gold2);background:linear-gradient(90deg,rgba(143,124,240,.28),rgba(143,124,240,.08))}.tg1 i{font-style:normal;margin-left:auto;transition:transform .3s}.card.open .tg1 i{transform:rotate(180deg)}
+.tg1 .t2{display:none}.card.open .tg1 .t1{display:none}.card.open .tg1 .t2{display:inline}
+.card.open .tr{margin-top:10px}
 </style></head><body><div id="wstate">🌀 <b>세계 상태</b><span class="wb"><i style="width:0"></i></span><span>—</span></div><main>
 <header><svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z" fill="#8f7cf0"/><path d="M13 1h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM1 13h2v2H1z" fill="#5aa8ff"/><path d="M7 7h2v2H7z" fill="#fff"/></svg>
 <h1>기록 보관소</h1><div class="orn">ARCHIVE</div></header>
@@ -178,6 +210,8 @@ function kick(){const L=$('list');L.classList.remove('tin');void L.offsetWidth;L
       const a=.25+.45*Math.abs(Math.sin(p.s*1.7));cx.fillStyle='rgba('+p.c+','+a.toFixed(2)+')';cx.shadowColor='rgba('+p.c+',.8)';cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();});}
   requestAnimationFrame(fr);})();
 const SEEN0={};
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.card.hb');if(!c||e.target.closest('.tr,.im'))return;if(String(getSelection&&getSelection()).length)return;c.classList.toggle('open');});
+
 (function(){const tp=document.createElement('div');tp.id='tip';document.body.appendChild(tp);let tm=0,ht=0;
   const hide=()=>{tp.classList.remove('on');clearTimeout(ht);};
   const show=el=>{const d=el.dataset;tp.innerHTML=`<b>${esc(d.n)}</b><em>${esc(d.e)}</em>${d.d?`<p>${esc(d.d)}</p>`:''}${d.f?`<small>↳ ${esc(d.f)}</small>`:''}`;
@@ -199,15 +233,41 @@ function fa(n){const c=findCh(n),col=(c&&c.c)||'#8f7cf0',im=c&&c.p&&c.p.img;retu
 function vsOf(r){if(r.kind==='battle'){const t=/^(.+) 승리$/.exec(r.title||''),m=/^vs (.+)$/.exec(r.sub||'');if(!t||!m)return null;const pt=m[1].split(' · ');return{w:t[1].split('·'),l:pt[0].split('·'),f:pt[1]||'',res:1};}
   if(r.kind==='duel'){const m=/^(.+?) vs (.+)$/.exec(r.sub||'');if(!m)return null;const wn=((/」\s*(.+?)\s*승리/.exec(r.title||'')||[])[1]||'').trim();const A=m[1].trim(),B=m[2].trim();
     if(wn&&(wn===B||B.includes(wn)))return{w:[B],l:[A],f:'',res:1};if(wn&&(wn===A||A.includes(wn)))return{w:[A],l:[B],f:'',res:1};return{w:[A],l:[B],f:'',res:0};}return null;}
-function rwOf(r){return(r.how||[]).filter(x=>/🎁/.test(x)).map(x=>{const m=/🎁\s*(.+?)이\(가\)\s*\[(.+?)\]\s*획득!?(?:\s*[—-]\s*(.*?))?(?:\s*\(([^()]*)\))?\s*$/.exec(x);return m?{o:m[1],n:m[2],d:m[3]||'',e:m[4]||''}:{o:'',n:String(x).replace(/^🎁\s*/,'').slice(0,44),d:'',e:''};});}
+function rwOf(r){return(r.how||[]).filter(x=>/🎁/.test(x)).map(x=>{const g=/🎁\s*(.+?)이\(가\)\s*\[(.+?)\]을\(를\)\s*얻었다(?:\s*\(([^()]*)\))?/.exec(x);if(g)return{o:g[1],n:g[2],d:'',e:g[3]||''};const m=/🎁\s*(.+?)이\(가\)\s*\[(.+?)\]\s*획득!?(?:\s*[—-]\s*(.*?))?(?:\s*\(([^()]*)\))?\s*$/.exec(x);return m?{o:m[1],n:m[2],d:m[3]||'',e:m[4]||''}:{o:'',n:String(x).replace(/^🎁\s*/,'').slice(0,44),d:'',e:''};});}
+const EVTH={'에로🔞':['💘','#ff7aa8','LOVE COMEDY',1],'스릴러':['🔪','#a58cff','THRILLER'],'추리':['🔍','#5aa8ff','MYSTERY'],'의뢰':['📜','#d8b979','REQUEST'],'임무':['🎯','#f0a95b','MISSION'],'데스게임':['💀','#ff5a6e','DEATH GAME',0,1],'탈출게임':['🚪','#7be0a6','ESCAPE'],'데이트':['☕','#ff9ec4','DATE',1],'학습·연습':['📚','#8fd0ff','TRAINING'],'게이트':['🌀','#8f7cf0','GATE'],'대결 신청':['⚔','#ff8f6b','DUEL'],'관계의 균열':['💔','#ff7a9a','RIFT'],'축제':['🎪','#ffc857','FESTIVAL'],'구조':['🚑','#6be0d0','RESCUE'],'잠입':['🕶','#9aa3c8','HEIST'],'괴담':['👻','#b79cff','HAUNT'],'거래·흥정':['🛒','#e6c36b','TRADE']};
+const ROLLRE=/^(?:🎲|↳)?\s*(\S+)\s+(\S+)\s+d20\((\d+)\)\s*(.*?)\s*=\s*(-?\d+)\s*vs\s*(?:DC\s*)?(\d+)\s*(?:→\s*(.+))?$/;
+function evSteps(r,isMys){const fa=(r.full||[]).filter(x=>x.t==='act').map(x=>x.x),L=fa.length?fa:(r.how||[]).filter(x=>!/🎁/.test(x));const st=[],cl=[];
+  L.forEach(x=>{x=String(x);const m=ROLLRE.exec(x);if(m){const last=st[st.length-1];const res=(m[7]||'').trim(),nat=+m[3],bad=/실패/.test(res),ok=!!res&&!bad;const rl={n:m[1],a:m[2],mid:m[4],tot:m[5],dc:m[6],nat,ok,res:res.replace(/[!…]/g,''),crit:nat===20||/대성공/.test(res),fum:nat===1||/대실패/.test(res)};
+      if(last&&!last.roll)last.roll=rl;else st.push({t:'',roll:rl});return;}
+    if(/^🔎/.test(x)){cl.push(x.replace(/^🔎\s*/,''));return;}
+    const pm=/^([^\s:]{1,12}):\s*(.*)$/.exec(x);if(pm){st.push({who:pm[1],t:pm[2]});return;}
+    if(isMys&&!/[→]/.test(x)&&x.length>3&&!/^[🎯🎲]/.test(x)){cl.push(x);return;}
+    st.push({t:x.replace(/^🎯\s*/,'')});});
+  st.forEach(o=>{o.t=o.t.replace(/\s*→\s*판정\s*(?:대?성공|대?실패)[^]*$/,'');if(o.roll)o.ok=o.roll.ok;});return{st:st.slice(0,12),more:Math.max(0,st.length-12),cl:cl.slice(0,8)};}
+function evHTML(r,isNew){const tm=/^(.+?) 「(.*)」$/.exec(r.title||''),er=/^세계 침식/.test(r.title||'');
+  const th=tm?(EVTH[tm[1]]||['📌','#8f7cf0',String(tm[1]).toUpperCase()]):er?['🌀','#e3665b','EROSION']:[r.icon||'📌','#8f7cf0','EVENT'];
+  const name=tm?tm[1]:er?'세계 침식':'이벤트',ttl=tm?tm[2]:r.title,pk=!!th[3],dg=!!th[4];
+  const {st,more,cl}=evSteps(r,name==='추리');const rw=rwOf({how:(r.how||[]).concat((r.full||[]).filter(x=>x.t==='sys'&&/🎁/.test(x.x)).map(x=>x.x))});
+  const fx=(r.full||[]).filter(x=>x.t==='sys'&&!/🎁/.test(x.x)&&/(경험치|호감|관계|📚|🌟|💞)/.test(x.x)).slice(0,5).map(x=>x.x.replace(/^[^\w가-힣]+\s*/,'').slice(0,40));
+  const stamp=er?'':r.ok===true?(pk?'<span class="stp pk">♥</span>':'<span class="stp">CLEAR</span>'):r.ok===false?'<span class="stp ng">FAILED</span>':'';
+  const body=r.full&&r.full.length?tr(r.full,r.cols):[...(r.how||[]).filter(x=>!/🎁/.test(x)||!rw.length).map(x=>`<p class="sys">${esc(x)}</p>`),r.epi?`<p class="narr">${esc(r.epi)}</p>`:''].join('');
+  const av=n=>{const c=findCh(n),col=(c&&c.c)||'#8f7cf0',im=c&&c.p&&c.p.img;return`<i style="--c:${esc(col)}" title="${esc(n)}">${im?`<img src="${esc(im)}" alt="">`:esc([...String(n)][0]||'?')}</i>`;};
+  return`<article class="card eq${dg?' dg':''}${stamp?' hs':''}${body?' hb':''}" style="--tc:${th[1]}"><div class="bn"><div class="pl">${th[0]}</div><div style="flex:1;min-width:0"><div class="tp">${esc(name)} · ${esc(th[2])}${isNew?'<span class="nw">NEW</span>':''}</div><h3>${esc(ttl)}</h3></div></div>${stamp}
+  <div class="pt">${(r.names||[]).slice(0,8).map(av).join('')}<span>${(r.names||[]).length}인${r.sub?' · '+esc(r.sub):''} · ${new Date(r.t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span></div>
+  ${st.length?`<div class="tl">${st.map(o=>`<div class="st${o.ok===true?' ok':o.ok===false?' no':''}">${o.t||o.who?`<p>${o.who?`<b>${esc(o.who)}</b>`:''}${esc(o.t)}</p>`:''}${o.roll?`<span class="dc${o.roll.crit?' crit':o.roll.fum?' fum':''}"><span class="d">${o.roll.nat}</span><span><b>${esc(o.roll.n)}</b> ${esc(o.roll.a)} ${esc(o.roll.mid)} = <b>${o.roll.tot}</b> vs ${o.roll.dc}${o.roll.res?` <span class="r ${o.roll.ok?'ok':'no'}">${o.roll.crit&&o.roll.ok?'★ ':o.roll.ok?'✓ ':'✗ '}${esc(o.roll.res)}</span>`:''}</span></span>`:''}</div>`).join('')}${more?`<div class="st"><p style="color:var(--muted)">… 외 ${more}단계</p></div>`:''}</div>`:''}
+  ${cl.length?`<div class="cl">단서 ${cl.map((c,k)=>`<i class="im" data-n="단서 ${k+1}" data-e="" data-d="${esc(c)}" data-f="">🔎</i>`).join('')}</div>`:''}
+  ${(rw.length||fx.length)?`<div class="rwz">${rw.map(x=>`<span class="im" data-n="${esc(x.n)}" data-e="${esc(x.e)}" data-d="${esc(x.d)}" data-f="${esc(x.o)}">🎁 ${esc(x.n)}${x.o?' · '+esc(x.o):''}</span>`).join('')}${fx.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+  ${pk&&r.ok!==false?`<div class="hw"><span class="hp" style="left:72%">💗</span><span class="hp" style="left:84%;animation-delay:1.2s">💕</span><span class="hp" style="left:60%;animation-delay:2.3s">💗</span></div>`:''}
+  ${body?`<div class="tg1"><span class="t1">💬 대화 보기</span><span class="t2">💬 대화 접기</span><i>▾</i></div><div class="cv"><div class="cvi"><div class="tr">${body}</div></div></div>`:''}</article>`;}
 function recHTML(r){const body=r.full&&r.full.length?tr(r.full,r.cols):[...(r.how||[]).filter(x=>!/🎁/.test(x)||!rwOf(r).length).map(x=>`<p class="sys">${esc(x)}</p>`),r.epi?`<p class="narr">${esc(r.epi)}</p>`:''].join('');
   const rk=r.kind==='gate'?/^\[([A-Z])급\]\s*/.exec(r.title||''):null,ttl=rk?r.title.slice(rk[0].length):r.title,isNew=SEEN0[cur]>0&&r.t>SEEN0[cur];
+  if(r.kind==='event')return evHTML(r,isNew);
   const rw=rwOf(r),vs=vsOf(r);
-  return`<article class="card"><div class="top">${rk?`<span class="rk rk${rk[1]}" title="${rk[1]}급 게이트">${rk[1]}</span>`:`<span class="ic">${esc(r.icon||'📜')}</span>`}<h3>${esc(ttl)}${isNew?'<span class="nw">NEW</span>':''}</h3>${r.ok===true?'<span class="res ok">성공</span>':r.ok===false?'<span class="res ng">실패</span>':''}</div>
+  return`<article class="card${body?' hb':''}"><div class="top">${rk?`<span class="rk rk${rk[1]}" title="${rk[1]}급 게이트">${rk[1]}</span>`:`<span class="ic">${esc(r.icon||'📜')}</span>`}<h3>${esc(ttl)}${isNew?'<span class="nw">NEW</span>':''}</h3>${r.ok===true?'<span class="res ok">성공</span>':r.ok===false?'<span class="res ng">실패</span>':''}</div>
   <div class="meta"><span>${esc((r.names||[]).join(' · '))}${r.sub&&!vs?' — '+esc(r.sub):''}</span><time>${new Date(r.t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></div>
   ${vs?`<div class="vs"><div class="tm win"><div class="tl">${vs.res?'WIN':'　'}</div><div class="avs">${vs.w.map(fa).join('')}</div></div><div class="vt">VS</div><div class="tm lose"><div class="tl">${vs.res?'LOSE':'　'}</div><div class="avs">${vs.l.map(fa).join('')}</div></div></div>${vs.f?`<div class="fld">📍 ${esc(vs.f)}</div>`:''}`:''}
   ${rw.length?`<div class="rwl"><span>🎁 보상</span>${rw.map(x=>`<div class="rwi" title="${esc(x.d)}"><b>${esc(x.n)}</b>${x.o||x.e?`<small>${esc(x.o)}${x.e?' · '+esc(x.e):''}</small>`:''}</div>`).join('')}</div>`:''}
-  ${body?`<details><summary>대화 보기</summary><div class="tr">${body}</div></details>`:''}</article>`;}
+  ${body?`<div class="tg1"><span class="t1">💬 대화 보기</span><span class="t2">💬 대화 접기</span><i>▾</i></div><div class="cv"><div class="cvi"><div class="tr">${body}</div></div></div>`:''}</article>`;}
 let CH=[],chDone=false,oldest=null;
 
 function drawWState(g){const el=$('wstate');const ep=g&&g.ep!=null?g.ep:0,l=(g&&g.e)||0,cl=Math.min(5,Math.ceil(l*5/8));el.className='l'+cl;el.innerHTML=`🌀 <b>세계 상태</b><span class="wb"><i style="width:${ep}%"></i></span><span>${g&&g.ep!=null?ep+'%':'—'}</span>`;}
