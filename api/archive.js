@@ -105,8 +105,14 @@ module.exports = async (req, res) => {
     let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
     if (!b) return res.status(400).json({ error: 'bad' });
     const cmds = [];
-    (Array.isArray(b.recs) ? b.recs : []).slice(0, 20).forEach(raw => {
-      const r = cleanRec(raw); if (!r || !r.id) return;
+    const cleaned = (Array.isArray(b.recs) ? b.recs : []).slice(0, 20).map(raw => cleanRec(raw)).filter(r => r && r.id);
+    // 보낸 기록에 장면(full)이 없으면 보관소에 이미 있는 장면을 지우지 않고 그대로 유지
+    const noFull = cleaned.filter(r => !(Array.isArray(r.full) && r.full.length));
+    if (noFull.length) {
+      const [ex] = await redis([['HMGET', 'rec', ...noFull.map(r => r.id)]]);
+      (ex || []).forEach((v, i) => { try { const o = JSON.parse(v); if (o && Array.isArray(o.full) && o.full.length) noFull[i].full = o.full; } catch (e) {} });
+    }
+    cleaned.forEach(r => {
       cmds.push(['HSET', 'rec', r.id, JSON.stringify(r)], ['ZADD', 'recs:' + r.kind, String(r.t), r.id]);
     });
     (Array.isArray(b.chat) ? b.chat : []).slice(0, 120).forEach(m => {
