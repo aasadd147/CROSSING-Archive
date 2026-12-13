@@ -16,20 +16,20 @@ async function redis(cmds) {
 }
 const s = (v, n) => String(v == null ? '' : v).slice(0, n);
 function cleanLines(a) {
-  return (Array.isArray(a) ? a : []).slice(0, 220).map(x => ({ t: ['say', 'narr', 'act', 'sys'].includes(x && x.t) ? x.t : 'sys', sp: s(x && x.sp, 24), x: s(x && x.x, 600) }));
+  return (Array.isArray(a) ? a : []).slice(0, 600).map(x => ({ t: ['say', 'narr', 'act', 'sys'].includes(x && x.t) ? x.t : 'sys', sp: s(x && x.sp, 24), x: s(x && x.x, 20000) }));
 }
 const HEX = /^#[0-9a-fA-F]{3,8}$/;
 function cleanCols(o) { const out = {}; if (o && typeof o === 'object') Object.keys(o).slice(0, 12).forEach(k => { if (HEX.test(String(o[k]))) out[s(k, 24)] = String(o[k]); }); return out; }
 function cleanRec(r) {
   if (!r || !KINDS.includes(r.kind)) return null;
   const t = Number(r.t); if (!t) return null;
-  return { id: s(r.id, 40), t, kind: r.kind, icon: s(r.icon, 8), title: s(r.title, 140), sub: s(r.sub, 200), ok: r.ok === true ? true : r.ok === false ? false : null,
-    names: (Array.isArray(r.names) ? r.names : []).slice(0, 8).map(x => s(x, 24)), how: (Array.isArray(r.how) ? r.how : []).slice(0, 10).map(x => s(x, 200)), epi: s(r.epi, 1500), full: cleanLines(r.full), cols: cleanCols(r.cols) };
+  return { id: s(r.id, 40), t, kind: r.kind, icon: s(r.icon, 8), title: s(r.title, 400), sub: s(r.sub, 600), ok: r.ok === true ? true : r.ok === false ? false : null,
+    names: (Array.isArray(r.names) ? r.names : []).slice(0, 8).map(x => s(x, 24)), how: (Array.isArray(r.how) ? r.how : []).slice(0, 60).map(x => s(x, 3000)), epi: s(r.epi, 4000), full: cleanLines(r.full), cols: cleanCols(r.cols) };
 }
 function cleanGraph(g) {
   if (!g || typeof g !== 'object') return null;
   const T = (v, n) => s(v, n), A = (v, n, m) => (Array.isArray(v) ? v : []).slice(0, n).map(x => T(x, m));
-  const prof = p => { p = p && typeof p === 'object' ? p : {}; return { w: T(p.w, 60), i: T(p.i, 300), one: T(p.one, 120), look: T(p.look, 200), per: T(p.per, 200), sp: T(p.sp, 200), val: T(p.val, 160), goal: T(p.goal, 160), fear: T(p.fear, 160), ab: T(p.ab, 200), q: T(p.q, 160), lines: A(p.lines, 2, 120), lv: Math.max(0, Math.min(99, Math.round(Number(p.lv) || 0))), at: (Array.isArray(p.at) ? p.at : []).slice(0, 6).map(x => Math.max(0, Math.min(40, Math.round(Number(x) || 0)))), sk: (Array.isArray(p.sk) ? p.sk : []).slice(0, 9).map(x => [T(x && x[0], 24), T(x && x[1], 6), Math.max(0, Math.min(9, Math.round(Number(x && x[2]) || 0)))]), it: (Array.isArray(p.it) ? p.it : []).slice(0, 16).map(x => [T(x && x[0], 30), T(x && x[1], 120), T(x && x[2], 24), T(x && x[3], 40), Math.max(1, Math.min(9, Math.round(Number(x && x[4]) || 1)))]), xp: Math.max(0, Math.min(99999, Math.round(Number(p.xp) || 0))), xn: Math.max(0, Math.min(99999, Math.round(Number(p.xn) || 0))), ua: (Array.isArray(p.ua) ? p.ua : []).slice(0, 4).map(x => [T(x && x[0], 30), T(x && x[1], 6), T(x && x[2], 120)]), img: typeof p.img === 'string' && /^data:image\/png;base64,[A-Za-z0-9+\/=]{1,6000}$/.test(p.img) ? p.img : '' }; };
+  const prof = p => { p = p && typeof p === 'object' ? p : {}; return { w: T(p.w, 600), i: T(p.i, 3000), one: T(p.one, 1000), look: T(p.look, 3000), per: T(p.per, 3000), sp: T(p.sp, 3000), val: T(p.val, 2000), goal: T(p.goal, 2000), fear: T(p.fear, 2000), ab: T(p.ab, 3000), q: T(p.q, 2000), lines: A(p.lines, 10, 1000), lv: Math.max(0, Math.min(99, Math.round(Number(p.lv) || 0))), at: (Array.isArray(p.at) ? p.at : []).slice(0, 6).map(x => Math.max(0, Math.min(40, Math.round(Number(x) || 0)))), sk: (Array.isArray(p.sk) ? p.sk : []).slice(0, 30).map(x => [T(x && x[0], 60), T(x && x[1], 6), Math.max(0, Math.min(9, Math.round(Number(x && x[2]) || 0)))]), it: (Array.isArray(p.it) ? p.it : []).slice(0, 60).map(x => [T(x && x[0], 80), T(x && x[1], 1500), T(x && x[2], 60), T(x && x[3], 120), Math.max(1, Math.min(9, Math.round(Number(x && x[4]) || 1)))]), xp: Math.max(0, Math.min(99999, Math.round(Number(p.xp) || 0))), xn: Math.max(0, Math.min(99999, Math.round(Number(p.xn) || 0))), ua: (Array.isArray(p.ua) ? p.ua : []).slice(0, 20).map(x => [T(x && x[0], 80), T(x && x[1], 20), T(x && x[2], 1500)]), img: typeof p.img === 'string' && /^data:image\/png;base64,[A-Za-z0-9+\/=]{1,6000}$/.test(p.img) ? p.img : '' }; };
   const chars = (Array.isArray(g.chars) ? g.chars : []).map(c => ({ n: s(c && c.n, 24), c: HEX.test(String(c && c.c)) ? String(c.c) : '', p: prof(c && c.p) })).filter(c => c.n);
   const names = new Set(chars.map(c => c.n));
   const bonds = (Array.isArray(g.bonds) ? g.bonds : []).map(b => [s(b && b[0], 24), s(b && b[1], 24), Math.max(-100, Math.min(100, Math.round(Number(b && b[2]) || 0)))]).filter(b => names.has(b[0]) && names.has(b[1]));
