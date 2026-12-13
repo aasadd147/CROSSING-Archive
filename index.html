@@ -390,7 +390,7 @@ function drawWState(g){const el=$('wstate');const ep=g&&g.ep!=null?g.ep:0,l=(g&&
 let WH='';async function loadWState(){try{const w=await fetch('/api/archive?wstate=1',{cache:'no-store'}).then(r=>r.json());if(w&&w.h!==undefined)drawWState({e:w.e,ep:w.ep});if(w&&w.h&&w.h===WH)return;const j=await fetch('/api/archive?graph=1',{cache:'no-store'}).then(r=>r.json());WH=(w&&w.h)||'';drawWState(j.graph);const n=(j.graph&&j.graph.chars)||[];if(JSON.stringify(n.map(c=>[c.n,c.c,c.p&&c.p.img&&c.p.img.length]))!==JSON.stringify(CMAP.map(c=>[c.n,c.c,c.p&&c.p.img&&c.p.img.length]))){CMAP=n;if(cur==='chat'&&$('rbody'))drawRoom();}}catch(e){}}
 loadWState();setInterval(()=>{if(document.visibilityState==='visible')loadWState();},60000);
 /* ---------- 🧑 캐릭터 소개 ---------- */
-async function loadChars(){busy=true;$('more').style.display='none';$('list').innerHTML='<p class="muted">불러오는 중…</p>';
+async function loadChars(){busy=true;$('more').style.display='none';$('list').innerHTML='';
   try{const j=await fetch('/api/archive?graph=1',{cache:'no-store'}).then(r=>r.json());drawChars(j.graph);}
   catch(e){$('list').innerHTML='<p class="muted">불러오지 못했어요.</p>';}busy=false;}
 function radar(at,mx,col){const AT=['힘','민첩','체력','지성','정신','매력'],cx=100,cy=100,R=50,pt=(k,f)=>{const a=-Math.PI/2+k*Math.PI/3;return[cx+R*f*Math.cos(a),cy+R*f*Math.sin(a)];},poly=f=>[0,1,2,3,4,5].map(k=>pt(k,f).map(v=>v.toFixed(1)).join(',')).join(' ');
@@ -417,10 +417,10 @@ function drawChars(g){const N=(g&&g.chars)||[];if(!N.length){$('list').innerHTML
     (F.length?`<dl>${F.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:'')+
     ((p.lines&&p.lines.length)?`<div class="qt">${p.lines.map(l=>`<p>“${esc(l.replace(/^["“”]+|["“”]+$/g,''))}”</p>`).join('')}</div>`:'')+
     ((close.length||far.length)?`<div class="rl">${close.length?'가까운 사이 — '+close.map(r=>`<b>${esc(r[0])}</b> <span data-cu="${r[1]}">${r[1]}</span>`).join(' · '):''}${close.length&&far.length?'<br>':''}${far.length?'서먹한 사이 — '+far.map(r=>`<em>${esc(r[0])}</em> <span data-cu="${r[1]}">${r[1]}</span>`).join(' · '):''}</div>`:'')+`</div><button class="tgl" data-t="${i}">자세히 보기 ▾</button></article>`;});
-  $('list').innerHTML=h+'</div>';goInit($('list'));
+  $('list').innerHTML=h+'</div>';{const L=$('list'),lt=L.getBoundingClientRect().top,lh=L.clientHeight;L.querySelectorAll('.pc').forEach(e=>{if(e.getBoundingClientRect().top<lt+lh)e.classList.add('nf');});}goInit($('list'));kick();
   $('list').querySelectorAll('.tgl').forEach(b=>b.onclick=()=>{const a=b.closest('.pc'),o=a.classList.toggle('open');b.textContent=o?'접기 ▴':'자세히 보기 ▾';});
   const cn=$('list').querySelector('.cnav');
-  if(cn){cn.onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=$('pc'+b.dataset.go);t&&t.classList.add('open');t&&(t.querySelector('.tgl').textContent='접기 ▴');t&&t.scrollIntoView({behavior:'smooth',block:'start'});};loopNav(cn);}}
+  if(cn){cn.onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=$('pc'+b.dataset.go);t&&t.classList.add('open');t&&(t.querySelector('.tgl').textContent='접기 ▴');if(t){const L=$('list');L.scrollTo({top:Math.max(0,t.getBoundingClientRect().top-L.getBoundingClientRect().top+L.scrollTop-52),behavior:'smooth'});}};loopNav(cn);}}
 function loopNav(cn){if(cn.scrollWidth<=cn.clientWidth+4)return;const one=cn.innerHTML;cn.insertAdjacentHTML('beforeend',one+one);let W=cn.scrollWidth/3;const stp=cn.children[1].offsetLeft-cn.children[0].offsetLeft;cn.scrollLeft=W+(((stp/2-cn.clientWidth)%stp)+stp)%stp;
   cn.addEventListener('scroll',()=>{W=cn.scrollWidth/3;const l=cn.scrollLeft;if(l<W*.5)cn.scrollLeft=l+W;else if(l>=W*2.5)cn.scrollLeft=l-W;},{passive:true});
   cn.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();cn.scrollLeft+=e.deltaY;}},{passive:false});}
@@ -529,7 +529,7 @@ if('IntersectionObserver' in window){
   const ioV=new IntersectionObserver(es=>es.forEach(en=>{const e=en.target;if(!e.isConnected)return;
     if(!en.isIntersecting){if(e.classList.contains('vo')||!e._m)return;const h=e.offsetHeight;if(!h)return;const f=document.createDocumentFragment();while(e.firstChild)f.appendChild(e.firstChild);e._k=f;e.style.height=h+'px';e.classList.add('vo');}
     else if(e.classList.contains('vo')){e.appendChild(e._k);e._k=null;e.style.height='';e.classList.remove('vo');}}),{root:L,rootMargin:'1400px 0px'});
-  const fxIn=n=>{if(n.classList.contains('fx0'))return;if(!RM){n.classList.add('fx0');ioR.observe(n);}};
+  const fxIn=n=>{if(n.classList.contains('fx0')||n.classList.contains('nf'))return;if(!RM){n.classList.add('fx0');ioR.observe(n);}};
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;
     if(n.matches('.pc'))fxIn(n);else if(n.querySelectorAll)n.querySelectorAll('.pc').forEach(fxIn);
     if(n.matches('.card')&&n.parentNode===L&&cur!=='stats'&&cur!=='chars'&&cur!=='chat'){fxIn(n);n._m=1;ioV.observe(n);}}))).observe(L,{childList:true,subtree:true});
