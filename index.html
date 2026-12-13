@@ -307,12 +307,12 @@ function evSteps(r,isMys){const fa=(r.full||[]).filter(x=>x.t==='act').map(x=>x.
 const EVFX={'로코':['💗','💕','💗','💞'],'에로🔞':['💗','💕','💗','💞'],'데이트':['☕','💕','🌸','💗'],'추리':['🔍','❓','🔎','💡'],'학습·연습':['📚','✏️','💡','⭐'],'스릴러':['🔪','👁','🌑','❗'],'의뢰':['📜','⭐','🪙','✉️'],'임무':['🎯','⭐','🚩','⚡'],'데스게임':['💀','⚠️','☠️','⏳'],'탈출게임':['🚪','🗝️','⏳','💨'],'게이트':['🌀','✨','🌌','🌀'],'대결 신청':['⚔','💥','🔥','⚡'],'관계의 균열':['💔','🥀','💧','💔'],'축제':['🎉','🎆','🎊','🎈','✨'],'구조':['🚑','➕','🆘','💊'],'잠입':['🕶','👣','🌙','🤫'],'괴담':['👻','🕯️','🌫️','🦇'],'거래·흥정':['🛒','🪙','💰','🧾'],'세계 침식':['🌀','🌑','✨','🌀']};
 const EVDN={'축제':1,'학습·연습':1,'관계의 균열':1};
 function evFx(name,ok){const L=EVFX[name];if(!L)return'';const dn=EVDN[name],pos=[14,32,50,68,84,24,60];return`<div class="hw">${L.map((e,i)=>`<span class="hp${dn?' dn':''}" style="left:${pos[i%pos.length]}%;animation-delay:${(i*0.9).toFixed(1)}s">${e}</span>`).join('')}</div>`;}
-function evHTML(r,isNew){const tm=/^(.+?) 「(.*)」$/.exec(r.title||''),er=/^세계 침식/.test(r.title||'');
+function evHTML(r,isNew){const rm=/^관계의 균열 — (.+)$/.exec(r.title||''),rsp=rm?String(r.sub||'').split(' · '):null,tm=rm?[0,'관계의 균열',rsp[0]||rm[1]]:/^(.+?) 「(.*)」$/.exec(r.title||''),er=/^세계 침식/.test(r.title||'');
   const th=tm?(EVTH[tm[1]]||['📌','#8f7cf0',String(tm[1]).toUpperCase()]):er?['🌀','#e3665b','EROSION']:[r.icon||'📌','#8f7cf0','EVENT'];
   const name=tm?tm[1]:er?'세계 침식':'이벤트',ttl=tm?tm[2]:r.title,pk=!!th[3],dg=!!th[4];
   const dn=(name==='에로🔞'||name==='로코')?'로코🔞':name;const {st,more,cl}=evSteps(r,name==='추리');const rw=rwOf({how:(r.how||[]).concat((r.full||[]).filter(x=>x.t==='sys'&&/🎁/.test(x.x)).map(x=>x.x))});
   const fx=(r.full||[]).filter(x=>x.t==='sys'&&!/🎁/.test(x.x)&&/(경험치|호감|관계|📚|🌟|💞)/.test(x.x)).slice(0,5).map(x=>x.x.replace(/^[^\w가-힣]+\s*/,'').slice(0,40));
-  const stamp=er?'':r.ok===true?(pk?'<span class="stp pk">♥</span>':'<span class="stp">CLEAR</span>'):r.ok===false?'<span class="stp ng">FAILED</span>':'';
+  if(rsp&&rsp[1])fx.unshift(rsp[1].slice(0,40));const stamp=er?'':r.ok===true?(pk?'<span class="stp pk">♥</span>':'<span class="stp">CLEAR</span>'):r.ok===false?'<span class="stp ng">FAILED</span>':'';
   const body=r.full&&r.full.length?tr(r.full,r.cols):[...(r.how||[]).filter(x=>!/🎁/.test(x)||!rw.length).map(x=>`<p class="sys">${esc(x)}</p>`),r.epi?`<p class="narr">${esc(r.epi)}</p>`:''].join('');
   const av=n=>{const c=findCh(n),col=(c&&c.c)||'#8f7cf0',im=c&&c.p&&c.p.img;return`<i style="--c:${esc(col)}" title="${esc(n)}">${im?`<img src="${esc(im)}" alt="">`:esc([...String(n)][0]||'?')}</i>`;};
   const rf=name==='관계의 균열',tp='⚠ CAUTION ⚠ 관계 붕괴 ⚠ DO NOT CROSS '.repeat(8);
@@ -329,7 +329,7 @@ function dzHTML(vs){const one=vs.w.length+vs.l.length<=2,mid=!vs.res?'':vs.sc?`<
   return`<div class="dz" style="--cr:${CROWN}"><div class="bgl"></div><div class="grd"></div><div class="bm"></div><div class="slash"></div>${SPK}<div class="ban">${vs.team?'TEAM BATTLE':'DUEL RESULT'}</div><div class="row"><div class="sd win">${vs.res?'<div class="crw"></div>':''}<div class="pr">${vs.w.map(fa).join('')}</div></div><div class="mid"><div class="vs0">VS</div>${mid}</div><div class="sd lose"><div class="pr">${vs.l.map(fa).join('')}</div></div></div><div class="shk"></div>${vs.res?`<div class="lab">★ ${vs.team&&!one?'VICTORY':'WINNER'} · ${esc(vs.w.join(' · '))} ★</div>`:''}</div>${vs.f?`<div class="fld">📍 ${esc(vs.f)}</div>`:''}`;}
 function recHTML(r){const body=r.full&&r.full.length?tr(r.full,r.cols):[...(r.how||[]).filter(x=>!/🎁/.test(x)||!rwOf(r).length).map(x=>`<p class="sys">${esc(x)}</p>`),r.epi?`<p class="narr">${esc(r.epi)}</p>`:''].join('');
   const rk=r.kind==='gate'?/^\[([A-Z])급\]\s*/.exec(r.title||''):null,ttl=rk?r.title.slice(rk[0].length):r.title,isNew=SEEN0[cur]>0&&r.t>SEEN0[cur];
-  if(r.kind==='event')return evHTML(r,isNew);
+  if(r.kind==='event'||/^관계의 균열 — /.test(r.title||''))return evHTML(r,isNew);
   const rw=rwOf(r),vs=vsOf(r);
   return`<article class="card${body?' hb':''}${vs?' gd':''}">${vs?'<span class="shn"></span>':''}<div class="top">${rk?`<span class="rk rk${rk[1]}" title="${rk[1]}급 게이트">${rk[1]}</span>`:`<span class="ic">${esc(r.icon||'📜')}</span>`}<h3>${esc(ttl)}${isNew?'<span class="nw">NEW</span>':''}</h3>${r.ok===true?'<span class="res ok">성공</span>':r.ok===false?'<span class="res ng">실패</span>':''}</div>
   <div class="meta"><span>${esc((r.names||[]).join(' · '))}${r.sub&&!vs?' — '+esc(r.sub):''}</span><time>${new Date(r.t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></div>
