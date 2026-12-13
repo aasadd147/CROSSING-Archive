@@ -248,6 +248,29 @@ details{margin-top:10px}details>summary{display:flex;justify-content:flex-end}
 .card.fx0,.pc.fx0{transition:transform .22s,border-color .22s,box-shadow .22s,opacity .5s ease,translate .6s cubic-bezier(.2,.9,.3,1)}
 .card.vo{box-sizing:border-box;overflow:hidden;animation:none!important}
 @media (prefers-reduced-motion:reduce){.card.fx0,.pc.fx0{opacity:1;translate:none}}
+
+.card.bz{background:linear-gradient(160deg,#3a1030 0%,#240b25 50%,#150716 100%);border-color:rgba(255,122,168,.7);box-shadow:0 0 0 1px rgba(255,122,168,.2),0 0 26px rgba(255,90,150,.2),inset 0 0 40px rgba(255,90,150,.08);animation:up .45s backwards,bzp 3.4s ease-in-out infinite;overflow:hidden}
+@keyframes bzp{50%{box-shadow:0 0 0 1px rgba(255,122,168,.4),0 0 40px rgba(255,90,150,.38),inset 0 0 50px rgba(255,90,150,.14)}}
+.card.bz1{border-color:rgba(255,170,120,.8)}.card.bz2{border-color:#ffd86b;background:linear-gradient(160deg,#4a1838 0%,#2b0d28 50%,#180818 100%)}
+.card.bz>*{position:relative;z-index:1}.card.bz>.shn,.card.bz>.bzf{position:absolute;z-index:0}
+.bzf{inset:0;overflow:hidden;pointer-events:none}.bzh{position:absolute;bottom:-14px;font-style:normal;font-size:13px;opacity:0;animation:bzu 5s ease-in infinite}@keyframes bzu{0%{opacity:0;transform:translateY(0) scale(.7)}15%{opacity:.8}100%{opacity:0;transform:translateY(-190px) scale(1.2) rotate(14deg)}}
+.bzt{display:flex;align-items:center;gap:8px;margin-bottom:12px}.bzl{font:800 10px var(--sans);letter-spacing:.3em;color:#ffb3cf;text-shadow:0 0 10px rgba(255,90,150,.8)}.bz2 .bzl{color:#ffe08a;text-shadow:0 0 10px rgba(255,200,60,.9)}.bzt time{margin-left:auto;font-size:10.5px;color:#d9a3bd}
+.bzr{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 10px}
+.bza{width:76px;text-align:center}.bza i{position:relative;display:grid;place-items:center;width:62px;height:62px;margin:0 auto;border-radius:50%;font:700 26px var(--serif);font-style:normal;color:var(--c);background:radial-gradient(circle at 35% 30%,#3a2a66,#0a0a1c 70%);border:2px solid var(--c);box-shadow:0 0 18px var(--c);animation:bza 2.4s ease-in-out infinite}.bza i img{width:100%;height:100%;border-radius:50%;image-rendering:pixelated}
+.bza:last-child i{animation-delay:1.2s}@keyframes bza{50%{transform:scale(1.07)}}
+.bza small{display:block;margin-top:8px;font:700 11px var(--serif);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bzk{position:relative;flex:1;height:62px;display:grid;place-items:center}.bzline{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,#ff7aa8,transparent);background-size:40% 100%;background-repeat:no-repeat;box-shadow:0 0 10px #ff5a96;animation:bzl 1.8s linear infinite}@keyframes bzl{from{background-position:-50% 0}to{background-position:150% 0}}
+.bzheart{position:relative;font-size:34px;color:#ff4d8d;text-shadow:0 0 16px #ff4d8d,0 0 4px #fff;animation:bzb 1.2s ease-in-out infinite;line-height:1}@keyframes bzb{0%,100%{transform:scale(1)}15%{transform:scale(1.28)}30%{transform:scale(1.05)}45%{transform:scale(1.2)}}
+.bz2 .bzheart{color:#ffd86b;text-shadow:0 0 18px #ffb300,0 0 4px #fff}
+.bzv{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:900 12px var(--serif);color:#fff;text-shadow:0 1px 3px #000}
+.bzg{position:relative;margin:6px 6px 24px;height:10px}.bztr{position:absolute;inset:0;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden}.bztr i{display:block;height:100%;width:var(--w);border-radius:5px;background:linear-gradient(90deg,#ff7aa8,#ffb36b,#ffd86b);box-shadow:0 0 12px #ff7aa8;animation:bzw 1.3s .3s cubic-bezier(.2,.9,.3,1) backwards;position:relative;overflow:hidden}
+.bztr i:after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:bzs 2.2s 1.6s ease-in-out infinite}@keyframes bzs{from{left:-40%}to{left:120%}}@keyframes bzw{from{width:0}}
+.bzn{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#2a1030;border:2px solid #6b3a5c}.bzn b{position:absolute;top:20px;left:50%;transform:translateX(-50%);font:700 10px var(--sans);color:#a07890}
+.bzn.on{background:#ffd86b;border-color:#fff;box-shadow:0 0 12px #ffd86b;animation:bzo .6s 1.2s cubic-bezier(.3,1.6,.5,1) backwards}.bzn.on b{color:#ffe9a0}@keyframes bzo{from{transform:scale(0)}}
+.bze{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(255,216,107,.55);background:linear-gradient(90deg,rgba(255,216,107,.18),rgba(255,122,168,.1));animation:up .5s .6s backwards}.bzu{font-size:20px;animation:bzk 2.6s ease-in-out infinite}@keyframes bzk{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}92%{transform:rotate(10deg)}}
+.bze small{display:block;font:700 9px var(--sans);letter-spacing:.22em;color:#ffd86b}.bze b{display:block;margin-top:2px;font:700 13px var(--serif);color:#fff6d0}
+.bz2:before,.bz2:after{border-color:#ffd86b}
+@media (prefers-reduced-motion:reduce){.card.bz{animation:none}}
 </style></head><body><div id="wstate">🌀 <b>세계 상태</b><span class="wb"><i style="width:0"></i></span><span>—</span></div><main>
 <header><svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM9 9h2v2H9zM11 11h2v2h-2zM13 13h2v2h-2z" fill="#8f7cf0"/><path d="M13 1h2v2h-2zM11 3h2v2h-2zM9 5h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM1 13h2v2H1z" fill="#5aa8ff"/><path d="M7 7h2v2H7z" fill="#fff"/></svg>
 <h1>기록 보관소</h1><div class="orn">ARCHIVE</div></header>
@@ -327,9 +350,18 @@ const CROWN="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 const SPK=[[10,30,10,0],[30,16,7,.7],[46,64,9,1.4],[60,24,6,.3],[88,40,9,1.1],[72,72,7,1.9],[18,72,6,.5]].map(a=>`<i class="sp" style="left:${a[0]}%;top:${a[1]}%;font-size:${a[2]}px;animation-delay:${a[3]}s">✦</i>`).join('');
 function dzHTML(vs){const one=vs.w.length+vs.l.length<=2,mid=!vs.res?'':vs.sc?`<div class="sc"><b>${vs.sc[0]}</b><i>:</i><b>${vs.sc[1]}</b></div>`:vs.team?'<div class="ko">K.O.</div>':'';
   return`<div class="dz" style="--cr:${CROWN}"><div class="bgl"></div><div class="grd"></div><div class="bm"></div><div class="slash"></div>${SPK}<div class="ban">${vs.team?'TEAM BATTLE':'DUEL RESULT'}</div><div class="row"><div class="sd win">${vs.res?'<div class="crw"></div>':''}<div class="pr">${vs.w.map(fa).join('')}</div></div><div class="mid"><div class="vs0">VS</div>${mid}</div><div class="sd lose"><div class="pr">${vs.l.map(fa).join('')}</div></div></div><div class="shk"></div>${vs.res?`<div class="lab">★ ${vs.team&&!one?'VICTORY':'WINNER'} · ${esc(vs.w.join(' · '))} ★</div>`:''}</div>${vs.f?`<div class="fld">📍 ${esc(vs.f)}</div>`:''}`;}
+function bzAv(n){const c=findCh(n),col=(c&&c.c)||'#ff7aa8',im=c&&c.p&&c.p.img;return`<div class="bza" title="${esc(n)}"><i style="--c:${esc(col)}">${im?`<img src="${esc(im)}" alt="">`:esc([...String(n)][0]||'?')}</i><small>${esc(n)}</small></div>`;}
+function bondHTML(r,isNew){const m=/^(.+?)\s*[×x&·]\s*(.+?)\s+관계\s+(\d+)\s+달성$/.exec(r.title||''),th=+m[3],lv=th>=100?2:th>=85?1:0,ep=(/「(.*)」/.exec(r.sub||'')||[])[1]||'',mx=th>=100;
+  const hs=[8,24,40,58,74,90].map((l,i)=>`<i class="bzh" style="left:${l}%;animation-delay:${(i*.7).toFixed(1)}s">${i%2?'💗':'💞'}</i>`).join('');
+  const nd=[70,85,100].map(v=>`<span class="bzn${th>=v?' on':''}" style="left:${v}%"><b>${v}</b></span>`).join('');
+  return`<article class="card bz bz${lv}"><span class="shn"></span><div class="bzf">${hs}</div>
+  <div class="bzt"><span class="bzl">${mx?'💖 MAX BOND':'💞 BOND UNLOCKED'}</span>${isNew?'<span class="nw">NEW</span>':''}<time>${new Date(r.t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></div>
+  <div class="bzr">${bzAv(m[1])}<div class="bzk"><i class="bzline"></i><b class="bzheart">♥</b><span class="bzv">${th}</span></div>${bzAv(m[2])}</div>
+  <div class="bzg"><div class="bztr"><i style="--w:${Math.min(100,th)}%"></i></div>${nd}</div>
+  ${ep?`<div class="bze"><span class="bzu">🔓</span><div><small>에피소드 해금</small><b>${esc(ep)}</b></div></div>`:''}</article>`;}
 function recHTML(r){const body=r.full&&r.full.length?tr(r.full,r.cols):[...(r.how||[]).filter(x=>!/🎁/.test(x)||!rwOf(r).length).map(x=>`<p class="sys">${esc(x)}</p>`),r.epi?`<p class="narr">${esc(r.epi)}</p>`:''].join('');
   const rk=r.kind==='gate'?/^\[([A-Z])급\]\s*/.exec(r.title||''):null,ttl=rk?r.title.slice(rk[0].length):r.title,isNew=SEEN0[cur]>0&&r.t>SEEN0[cur];
-  if(r.kind==='event'||/^관계의 균열 — /.test(r.title||''))return evHTML(r,isNew);
+  if(r.kind==='event'||/^관계의 균열 — /.test(r.title||''))return evHTML(r,isNew);if(r.kind==='episode'&&/\s관계\s+\d+\s+달성$/.test(r.title||'')&&/^(.+?)\s*[×x&·]\s*(.+?)\s+관계/.test(r.title))return bondHTML(r,isNew);
   const rw=rwOf(r),vs=vsOf(r);
   return`<article class="card${body?' hb':''}${vs?' gd':''}">${vs?'<span class="shn"></span>':''}<div class="top">${rk?`<span class="rk rk${rk[1]}" title="${rk[1]}급 게이트">${rk[1]}</span>`:`<span class="ic">${esc(r.icon||'📜')}</span>`}<h3>${esc(ttl)}${isNew?'<span class="nw">NEW</span>':''}</h3>${r.ok===true?'<span class="res ok">성공</span>':r.ok===false?'<span class="res ng">실패</span>':''}</div>
   <div class="meta"><span>${esc((r.names||[]).join(' · '))}${r.sub&&!vs?' — '+esc(r.sub):''}</span><time>${new Date(r.t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time></div>
