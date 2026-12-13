@@ -113,7 +113,7 @@ function recHTML(r){const body=r.full&&r.full.length?tr(r.full,r.cols):[...(r.ho
 let CH=[],chDone=false,oldest=null;
 
 function drawWState(g){const el=$('wstate');const ep=g&&g.ep!=null?g.ep:0,l=(g&&g.e)||0,cl=Math.min(5,Math.ceil(l*5/8));el.className='l'+cl;el.innerHTML=`🌀 <b>세계 상태</b><span class="wb"><i style="width:${ep}%"></i></span><span>${g&&g.ep!=null?ep+'%':'—'}</span>`;}
-async function loadWState(){try{const j=await fetch('/api/archive?graph=1',{cache:'no-store'}).then(r=>r.json());drawWState(j.graph);const n=(j.graph&&j.graph.chars)||[];if(JSON.stringify(n.map(c=>[c.n,c.c,c.p&&c.p.img&&c.p.img.length]))!==JSON.stringify(CMAP.map(c=>[c.n,c.c,c.p&&c.p.img&&c.p.img.length]))){CMAP=n;if(cur==='chat'&&$('rbody'))drawRoom();}}catch(e){}}
+let WH='';async function loadWState(){try{const w=await fetch('/api/archive?wstate=1',{cache:'no-store'}).then(r=>r.json());if(w&&w.h!==undefined)drawWState({e:w.e,ep:w.ep});if(w&&w.h&&w.h===WH)return;const j=await fetch('/api/archive?graph=1',{cache:'no-store'}).then(r=>r.json());WH=(w&&w.h)||'';drawWState(j.graph);const n=(j.graph&&j.graph.chars)||[];if(JSON.stringify(n.map(c=>[c.n,c.c,c.p&&c.p.img&&c.p.img.length]))!==JSON.stringify(CMAP.map(c=>[c.n,c.c,c.p&&c.p.img&&c.p.img.length]))){CMAP=n;if(cur==='chat'&&$('rbody'))drawRoom();}}catch(e){}}
 loadWState();setInterval(()=>{if(document.visibilityState==='visible')loadWState();},60000);
 /* ---------- 🧑 캐릭터 소개 ---------- */
 async function loadChars(){busy=true;$('more').style.display='none';$('list').innerHTML='<p class="muted">불러오는 중…</p>';
@@ -217,9 +217,9 @@ async function loadChat(older){if(busy)return;busy=true;
   }catch(e){$('list').innerHTML='<p class="muted">불러오지 못했어요. 저장소(Upstash) 연결을 확인해 주세요.</p>';}
   busy=false;}
 async function pollChat(){if(cur!=='chat'||busy||!$('rbody')||document.hidden)return;
-  try{const j=await (await fetch('/api/archive?kind=chat&n=40',{cache:'no-store'})).json();const key=m=>m.t+'|'+m.n+'|'+m.x,have=new Set(CH.map(key));const nw=(j.items||[]).slice().reverse().filter(m=>!have.has(key(m)));
+  try{const last=CH.length?CH[CH.length-1].t:0;const j=await (await fetch(last?`/api/archive?kind=chat&since=${last}`:'/api/archive?kind=chat&n=40',{cache:'no-store'})).json();const key=m=>m.t+'|'+m.n+'|'+m.x,have=new Set(CH.map(key));const nw=(j.items||[]).slice().reverse().filter(m=>!have.has(key(m)));
     if(nw.length&&CH.length&&nw[0].t>=CH[CH.length-1].t){CH=CH.concat(nw);drawRoom();}}catch(e){}}
-setInterval(pollChat,20000);
+setInterval(pollChat,30000);
 async function load(){document.documentElement.classList.toggle('chatm',cur==='chat');$('list').scrollTop=0;if(cur==='stats')return loadStats();if(cur==='chars')return loadChars();if(cur==='chat'){$('more').style.display='none';return loadChat(false);}
   if(busy)return;busy=true;$('more').style.display='none';
   try{const r=await fetch(`/api/archive?kind=${cur}${last?'&before='+last:''}&n=20`,{cache:'no-store'});const j=await r.json();const it=j.items||[];
