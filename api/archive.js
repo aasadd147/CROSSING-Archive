@@ -105,7 +105,8 @@ module.exports = async (req, res) => {
     let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
     if (!b) return res.status(400).json({ error: 'bad' });
     const cmds = [];
-    const cleaned = (Array.isArray(b.recs) ? b.recs : []).slice(0, 20).map(raw => cleanRec(raw)).filter(r => r && r.id);
+    const dels = (Array.isArray(b.del) ? b.del : []).map(x => String(x || '').slice(0, 64)).filter(x => x).slice(0, 20), delSet = new Set(dels);
+    const cleaned = (Array.isArray(b.recs) ? b.recs : []).slice(0, 20).map(raw => cleanRec(raw)).filter(r => r && r.id && !delSet.has(r.id));
     // 보낸 기록에 장면(full)이 없으면 보관소에 이미 있는 장면을 지우지 않고 그대로 유지
     const noFull = cleaned.filter(r => !(Array.isArray(r.full) && r.full.length));
     if (noFull.length) {
@@ -115,8 +116,10 @@ module.exports = async (req, res) => {
     cleaned.forEach(r => {
       cmds.push(['HSET', 'rec', r.id, JSON.stringify(r)], ['ZADD', 'recs:' + r.kind, String(r.t), r.id]);
     });
+    dels.forEach(id => { cmds.push(['HDEL', 'rec', id]); KINDS.forEach(k => cmds.push(['ZREM', 'recs:' + k, id])); });
     (Array.isArray(b.chat) ? b.chat : []).slice(0, 120).forEach(m => {
       const t = Number(m && m.t); if (!t) return;
+      cmds.push(['ZREMRANGEBYSCORE', 'chat', String(t), String(t)]);
       cmds.push(['ZADD', 'chat', String(t), JSON.stringify({ t, n: s(m.n, 24), x: s(m.x, 400), s: m.s ? 1 : 0, c: HEX.test(String(m.c || '')) ? String(m.c) : '' })]);
     });
     // 예전 버전 게임이 보낸 캐릭터 정보(v 없음)는 최신 정보를 덮어쓰지 않도록 무시
